@@ -1,0 +1,704 @@
+
+import musicalVideo from '../assets/fashion-and-media/come alive/微信视频2026-12-06_145317_986.mp4'
+import MediaEditorial from './MediaEditorial'
+import hosaVideo from '../assets/fashion-and-media/hosa-psa/videos/微信视频2026-12-05_152617_698.mp4'
+import trendReport from '../assets/fashion-and-media/trendsetters/documents/TRENDSETTERS 25-26上学期学期末总结(1).pdf'
+import { useEffect, useRef, useState } from 'react'
+import cityCover from '../assets/spatial-design/01-over-visualized-city/images/微信图片_20261024182928_398_80.jpg'
+import natureCover from '../assets/spatial-design/02-nature-and-spatial-experience/images/项目一封面图（已p）.jpg'
+import divergenceCover from '../assets/spatial-design/04-divergence-and-dispersal/images/微信图片_20260927145740_348_80.jpg'
+import brickCover from '../assets/spatial-design/03-jiangnan-brick-and-tile/images/黑色背景中的抽象建筑塔阁.png'
+import tongliCover from '../assets/research/tongli-research/images/微信图片_20261205142606_464_80.jpg'
+import tongliGis from '../assets/research/tongli-research/images/gis-conflicts.jpg'
+import tongliWidth1 from '../assets/research/tongli-research/images/street-width-1.jpg'
+import tongliWidth2 from '../assets/research/tongli-research/images/street-width-2.jpg'
+import tongliIpadMap from '../assets/research/tongli-research/images/ipad-map.jpg'
+import tongliActivity from '../assets/research/tongli-research/images/activity-record.jpg'
+import tongliSurveyRelationship from '../assets/research/tongli-research/images/survey-relationship.jpg'
+import tongliSurveyConflicts from '../assets/research/tongli-research/images/survey-conflicts.jpg'
+import tongliSurveyTime from '../assets/research/tongli-research/images/survey-time.jpg'
+import aboutPortrait from '../assets/about/portrait.jpg'
+import urbanBalanceVideo from '../assets/research/urban-balance/videos/urban-balance-prototype.mp4'
+import urbanBalancePoster from '../assets/research/urban-balance/images/prototype-poster.jpg'
+import urbanBalanceSketch from '../assets/research/urban-balance/images/simulation-sketch.jpg'
+import urbanBalanceRender from '../assets/research/urban-balance/images/simulation-render.jpg'
+import urbanBalanceDiagram from '../assets/research/urban-balance/images/simulation-diagram.jpg'
+import trendsettersCover from '../assets/fashion-and-media/trendsetters/images/TRENDSETTERS 25-26上学期学期末总结(1)_05.png'
+import hosaCover from '../assets/fashion-and-media/hosa-psa/images/微信图片_20261205150626_468_80.jpg'
+import neonVideo from '../assets/other-interests/dance/videos/NEON-A2O-lite.mp4'
+import neonPoster from '../assets/other-interests/dance/images/NEON-poster.jpg'
+import getAGuitarVideo from '../assets/other-interests/dance/videos/Get-a-guitar-RIIZE.mp4'
+import getAGuitarPoster from '../assets/other-interests/dance/images/Get-a-guitar-poster.jpg'
+import getAGuitarSoloVideo from '../assets/other-interests/dance/videos/Get-a-guitar-RIIZE-SOLO.mp4'
+import getAGuitarSoloPoster from '../assets/other-interests/dance/images/Get-a-guitar-SOLO-poster.jpg'
+import duhVideo from '../assets/other-interests/dance/videos/DUH-P1harmony.mp4'
+import duhPoster from '../assets/other-interests/dance/images/DUH-poster.jpg'
+import polonaiseVideo from '../assets/other-interests/music/videos/Polonaise-Piano.mp4'
+import polonaisePoster from '../assets/other-interests/music/images/Polonaise-poster.jpg'
+import wokeUpVideo from '../assets/other-interests/music/videos/Woke-Up.mp4'
+import wokeUpPoster from '../assets/other-interests/music/images/Woke-Up-poster.jpg'
+import fieldTripSuzhou from '../assets/other-interests/geographical-explorations/images/field-trip-suzhou.jpg'
+import fieldTripWuhanMinerals from '../assets/other-interests/geographical-explorations/images/field-trip-wuhan-minerals.jpg'
+import fieldTripWuhanGroup from '../assets/other-interests/geographical-explorations/images/field-trip-wuhan-group.jpg'
+import drawing1 from '../assets/other-interests/geographical-explorations/images/observation-drawing-1.jpg'
+import drawing2 from '../assets/other-interests/geographical-explorations/images/observation-drawing-2.jpg'
+import drawing3 from '../assets/other-interests/geographical-explorations/images/observation-drawing-3.jpg'
+import drawing4 from '../assets/other-interests/geographical-explorations/images/observation-drawing-4.jpg'
+import drawing5 from '../assets/other-interests/geographical-explorations/images/observation-drawing-5.jpg'
+import SpatialDesign from './SpatialDesign'
+import ScentWalk from './ScentWalk'
+import { spatialThemes, workAnchor } from './spatialThemes'
+import './App.css'
+
+const architectureThemes = [...spatialThemes, { id: '05-urban-balance', name: 'Urban Balance' }]
+
+const homeProjects = [
+  { title: "THE CITY'S SECOND SKIN", cover: cityCover, href: '#01-over-visualized-city', work: 'The City’s Second Skin' },
+  { title: 'WOVEN INTO NATURE', cover: natureCover, href: '#02-nature-and-spatial-experience', work: 'Woven into Nature' },
+  { title: 'DIVERGENCE & DISPERSAL', cover: divergenceCover, position: 'center top', href: '#04-divergence-and-dispersal', work: 'Divergence & Dispersal' },
+  { title: 'BRICK, TILE, JOINT', cover: brickCover, position: 'center top', href: '#03-jiangnan-brick-and-tile', work: 'Brick, Tile, Joint' },
+  { title: 'TONGLI RESEARCH: Competing for and Sharing Street Space', cover: tongliCover, position: '50% 32%', href: '#tongli-research' },
+  { title: 'TRENDSETTERS', cover: trendsettersCover, position: '50% 6%', href: '#trendsetters' },
+  { title: 'iHOSA PSA: Small Habits, Big Impact', cover: hosaCover, position: '100% 35%', href: '#ihosa-psa' },
+]
+
+function HomeCarousel({ onOpenProject }) {
+  const [index, setIndex] = useState(0)
+  const stripRef = useRef(null)
+  const work = homeProjects[index]
+  const total = homeProjects.length
+
+  useEffect(() => {
+    const strip = stripRef.current
+    const frame = strip.getBoundingClientRect()
+    const item = strip.children[index].getBoundingClientRect()
+    const offset = Math.min(0, item.left - frame.left) + Math.max(0, item.right - frame.right)
+    if (offset) strip.scrollBy({ left: offset, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+  }, [index])
+
+  return (
+    <section className="carousel-layout" aria-label="Portfolio works" aria-roledescription="carousel">
+      <div className="work-carousel">
+        <article className="selected-work" aria-live="polite">
+          <a className="selected-work-link" href={work.href} onClick={() => onOpenProject(work.work)} aria-label={`View project: ${work.title}`}>
+            <img key={work.cover} src={work.cover} alt="" style={{ '--cover-position': work.position }} />
+            <h2>{work.title}</h2>
+            <span className="selected-work-cta">View project ↗</span>
+          </a>
+          <span className="carousel-count">{String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
+        </article>
+        <button type="button" className="carousel-arrow carousel-arrow-prev" aria-label="Previous work" onClick={() => setIndex((current) => (current + total - 1) % total)}>←</button>
+        <button type="button" className="carousel-arrow carousel-arrow-next" aria-label="Next work" onClick={() => setIndex((current) => (current + 1) % total)}>→</button>
+      </div>
+      <div className="carousel-thumbnails" ref={stripRef} role="group" aria-label="Choose a work">
+        {homeProjects.map(({ title, cover, position }, next) => (
+          <button key={title} type="button" className="carousel-thumbnail" aria-label={title} aria-current={next === index ? 'true' : undefined} onClick={() => setIndex(next)}>
+            <img src={cover} alt="" style={{ '--cover-position': position }} />
+          </button>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+const trendPhotos = Object.entries(import.meta.glob('../assets/fashion-and-media/trendsetters/images/*.jpg', { eager: true, query: '?url', import: 'default' }))
+  .sort(([left], [right]) => left.localeCompare(right))
+  .map(([, url]) => url)
+
+const categories = {
+  research: 'Research',
+  'yuanpei-research': 'Research',
+  'tongli-research': 'Research',
+  'hip-hop-city': 'Hip-Hop & City',
+  '05-urban-balance': 'Urban Balance',
+  'fashion-and-media': 'Fashion & Media',
+  trendsetters: 'Trendsetters',
+  'ihosa-psa': 'iHOSA PSA: Small Habits, Big Impact',
+  'school-musical': 'School Musical: Come Alive',
+  'other-interests': 'Other Interests',
+  'interest-geography': 'Geographical observations',
+  'interest-dance': 'Dance',
+  'interest-music': 'Music',
+  about: 'About',
+}
+
+function AboutPage() {
+  return (
+    <section className="about-page">
+      <div className="about-content">
+        <h2>Hi, I'm Cecilia Ma.</h2>
+
+        <p>
+          Having grown up in Suzhou, spent time in America, and traveled to different parts of the world, I've gradually realized how much there is to explore within cities and how many ways there are to explore them.
+        </p>
+
+        <p>
+          Sometimes, I discover small joys: a couple of street cleaners sharing a hot meal brought by their children under a streetlight, or a pet station bringing unfamiliar dogs together. Other times, I notice things that make my heart sink: young women like me who feel unease as I walked home from dance practice at 10 p.m. in Boston, or an elderly woman in Korea standing beside a board from morning to night, urging people to stop eating cats and dogs.
+        </p>
+
+        <p>
+          I feel lucky to have these eyes, which allow me to appreciate the beauty of the world while hearing voices I might otherwise have overlooked. I feel like I will always love cities and the people in them. They remind me that our world is actually alive, with heartbeat.
+        </p>
+
+        <a className="about-email" href="mailto:cecilia.jy.ma@outlook.com">
+          cecilia.jy.ma@outlook.com ↗
+        </a>
+      </div>
+      <figure className="about-portrait">
+        <img src={aboutPortrait} alt="Cecilia Ma" />
+      </figure>
+    </section>
+  )
+}
+
+
+function HipHopCity() {
+  return (
+    <article className="hiphop-article">
+      <header className="hiphop-hero">
+        <p className="hiphop-kicker">RESEARCH / CULTURE &amp; URBAN STUDIES</p>
+        <h1>From the Streets to the City</h1>
+        <p className="hiphop-subtitle">The Evolution of Hip-hop and Urban Change</p>
+        <div className="hiphop-meta">
+          <span>Hip-hop Culture</span>
+          <span>Urban Geography</span>
+          <span>New York · London · Seoul</span>
+        </div>
+      </header>
+
+      <div className="hiphop-body">
+        <section className="hiphop-section">
+          <h2>01 — How Cities Nurture Hip-hop</h2>
+          <p>The emergence of hip-hop cannot be separated from the urban transformations that New York City underwent in these decades. <strong>Suburbanization</strong> and <strong>racial segregation</strong> collectively reshaped the socioeconomic condition of the Bronx.</p>
+          <p>Beginning in the 1930s, the US government conducted “risk assessments” of residential areas across numerous American cities (which were, in practice, forms of neighborhood discrimination based on income and race), a practice historically known as <strong>redlining</strong>. Such housing segregation led to reduced property and infrastructure investment in some areas, resulting in declining property values and further disinvestment in black and brown neighborhoods (Aaronson et al., 2021).</p>
+          <p>Another example is the Cross Bronx Expressway, which initially aimed at connecting artery traffic but ended up displacing approximately 60,000 people and disrupting long-established neighborhood networks. Historical urban planning practices and projects, such as redlining and the Cross Bronx Expressway, gradually led to the <strong>marginalization</strong> of particular communities and the concentration of poverty.</p>
+          <p>While the Bronx experienced severe economic and infrastructural decline, it was not culturally impoverished. Its diverse communities and neighborhood networks provided fertile ground for cultural innovation. African American and Latino residents took up a large proportion of the Bronx. Informal public spaces became venues for community gatherings, encouraging cultural exchange.</p>
+          <p>A party held on August 11, 1973, in the recreation room of a residential building at 1520 Sedgwick Avenue, is widely regarded as the symbolic birth of hip-hop. At this party, DJ Kool Herc extended the percussion breaks in songs to allow dancers to dance continuously. These continuously repeated breaks formed the prototype of hip-hop music. The significance of this event lies not only in its musical innovation but also its setting. Hip-hop emerged from an ordinary residential community space in an impoverished, predominantly Black neighborhood, which reflected the grassroots nature and racial distinctiveness of hip-hop's origins.</p>
+          <p>The four elements of hip-hop are DJ, MC, breaking, and graffiti. Throughout the development of hip-hop culture, DJs took charge of fragmenting, recombining, and recreating existing music; MCs expanded their roles from hosting parties to rhyming and storytelling; breakers showcased the dance traditions of black and brown communities to the music recreated by DJs; and graffiti evolved from personal signatures into an urban visual culture. These four elements shared common social backgrounds, groups of participants, community networks, and a desire for autonomous expression of urban life, and were eventually recognized by cultural pioneers as a <strong>unified cultural system</strong>.</p>
+          <blockquote>The city was not merely the birthplace of hip-hop; its socioeconomic conditions, demographic composition, social networks, and physical spaces actively shaped the formation of the culture itself.</blockquote>
+        </section>
+
+        <section className="hiphop-section">
+          <h2>02 — Hip-hop as an Expression of Urban Life</h2>
+          <p>The Smithsonian describes the emergence of hip-hop as the result of the convergence of African American, Afro-Caribbean, and Afro-Latino cultural traditions after World War II (National Museum of African American History and Culture, n.d.). African American funk, soul, and blues, Jamaican sound system culture, and Latino rhythms and dance traditions came together, creating cultural hybridity. This reflects the demographic and cultural diversity of the city in which it emerged.</p>
+          <p>Of course, cultural integration does not necessarily mean the loss of a culture’s core identity. Black culture remains dominant within hip-hop, particularly as reflected in its use of language. Hip-hop enables groups that have traditionally lacked a voice in mainstream urban narratives to represent the city from their own perspectives.</p>
+          <p>Social reality is one of the major themes in hip-hop works. For example, <em>The Message</em>, released by Grandmaster Flash and the Furious Five in 1982, depicts poor living conditions, economic hardship, and the psychological burden that stressful urban life places on residents. Meanwhile, entertainment, social interaction, and self-expression also constitute important aspects of hip-hop culture. <em>Rapper’s Delight</em>, released by The Sugarhill Gang in 1979, captures the vitality of urban youth through humorous language and braggadocio.</p>
+          <p>In addition, personal struggles, aspirations for wealth and success, a sense of belonging to one's hometown and community, interpersonal relationships, and personal emotions are frequent themes in hip-hop works. By emphasizing the cities, neighborhoods, or even specific streets they come from, many artists incorporate geographical space into the construction of their personal identities, reflecting a strong <strong>sense of place</strong> (Forman, 2000).</p>
+        </section>
+
+        <section className="hiphop-section">
+          <h2>03 — The Spread and Localization of Hip-hop</h2>
+          <p>In the late 1970s, hip-hop began to spread out of the United States. Through cultural exchange, the Internet, and the development of the music industry, hip-hop gradually became one of the mainstream music globally. Two representative examples of its <strong>spatial spread</strong> and <strong>localization</strong> are the United Kingdom in Europe and South Korea in Asia.</p>
+          <h3>United Kingdom</h3>
+          <p>London's immigration history and diverse ethnic composition created spatial conditions similar to those of the Bronx. In the early 2000s, East London developed <strong>Grime</strong>, which combined UK Garage, Jungle, and Caribbean musical traditions. In the early 2010s, South London combined Chicago Drill with local music, finally developing <strong>UK Drill</strong>.</p>
+          <p>Besides musical style, accent is another important feature in British hip-hop. <strong>Multicultural London English (MLE)</strong> reflects long-term cultural exchanges between different ethnic groups in London. This also reflects artists' identification and respect for local culture. Interestingly, UK Drill later reinfluenced the development of Brooklyn Drill in the US, indicating that cultural diffusion between cities is not a one-way process (Barshad, 2020).</p>
+          <h3>South Korea</h3>
+          <p>In the early 1990s, musicians such as Seo Taiji and Boys blended hip-hop elements into K-pop. Meanwhile, Hongdae, Seoul, became a major center for South Korean underground hip-hop, due to its music clubs and concentration of young people (Song, 2019).</p>
+          <p>The development of Korean hip-hop has also been significantly influenced by the film and television industry. Launched in 2012, the rap competition television show <em>Show Me the Money</em> provided underground rappers with a platform to showcase the niche music style to a wider audience. The South Korean example demonstrates that <strong>cultural localization</strong> is reflected not only in language and musical styles but also in the ways culture is produced and appreciated by the public.</p>
+        </section>
+
+        <section className="hiphop-section">
+          <h2>04 — How Hip-hop Shapes the City</h2>
+          <p>Graffiti in hip-hop culture transforms urban spaces such as building facades and streets into mediums of artistic expression, reshaping the visuals of cities. For example, 5Pointz in Queens, New York, was originally an industrial complex that gradually became an internationally famous graffiti art center.</p>
+          <p>Breaking, street shows, and community music events have transformed the way urban public spaces are used. Streets, squares, and parks have turned into venues for performances, community gatherings, and cultural exchange (Hotz, 2022).</p>
+          <p>These activities have made the public more accessible to art while strengthening social bonds within communities and further encouraging cultural development. Even without altering the physical structure of cities, hip-hop can give existing spaces new functions and social meanings.</p>
+        </section>
+
+        <section className="hiphop-section hiphop-conclusion">
+          <h2>05 — Conclusion</h2>
+          <p>Hip-hop has spread from the streets of New York to the world, continuously evolving and transforming within different cities, while also shaping urban spaces and cultural identities in return.</p>
+          <p>As it has become commercialized, hip-hop has even become a resource driving the development of the entertainment industry and urban renewal.</p>
+          <p>This process reflects the two-way relationship between cities and culture: cities are not only the medium in which culture emerges. Culture is also steadily affecting urban development through its fusion and diffusion.</p>
+        </section>
+
+        <section className="hiphop-references">
+          <h2>References</h2>
+          <ol>
+            <li>Aaronson, D., Hartley, D., &amp; Mazumder, B. (2021). <a href="https://doi.org/10.1257/pol.20190414" target="_blank" rel="noreferrer">The Effects of the 1930s HOLC “Redlining” Maps.</a> <em>American Economic Journal: Economic Policy, 13</em>(4), 355–392.</li>
+            <li>Smithsonian National Museum of African American History and Culture. (n.d.). <a href="https://www.searchablemuseum.com/hip-hop-origins/" target="_blank" rel="noreferrer">Hip-Hop Origins: From the Bronx to LA.</a></li>
+            <li>Forman, M. (2000). <a href="https://doi.org/10.1017/S0261143000000015" target="_blank" rel="noreferrer">“Represent”: Race, Space and Place in Rap Music.</a> <em>Popular Music, 19</em>(1), 65–90.</li>
+            <li>Barshad, A. (2020). <a href="https://www.theguardian.com/music/2020/jul/01/up-in-smoke-can-uk-drill-producers-maintain-their-us-success-pop-smoke-killing-drake-travis-scott" target="_blank" rel="noreferrer">After Pop Smoke’s Death, Can UK Drill Producers Maintain Their US Success?</a> The Guardian.</li>
+            <li>Song, M. S. (2019). <a href="https://doi.org/10.1525/jpms.2019.31.4.16" target="_blank" rel="noreferrer">(Re)Defining Korean Hip Hop: A Conversation with MC Meta, Tiger JK, Deepflow, The Quiett, Nucksal, and Zico.</a> <em>Journal of Popular Music Studies, 31</em>(4), 16–31.</li>
+            <li>Hotz, C. (2022). <a href="https://www.arch.columbia.edu/books/reader/836-m-s-historic-preservation" target="_blank" rel="noreferrer">Preserving Places of Hip-Hop in the Bronx, 1973–1983.</a> Columbia University, Graduate School of Architecture, Planning and Preservation.</li>
+          </ol>
+        </section>
+      </div>
+    </article>
+  )
+}
+
+
+
+
+function InterestVideo({ title, src, poster, portrait, showCaption = true }) {
+  return (
+    <figure className={`interests-video-item${portrait ? ' interests-video-item--portrait' : ''}`}>
+      <video className={`interests-video-player${portrait ? ' interests-video-player--portrait' : ''}`}
+        src={src} poster={poster} controls playsInline preload="metadata" aria-label={title} />
+      {showCaption && <figcaption>{title}</figcaption>}
+    </figure>
+  )
+}
+
+function DancePage() {
+  return (
+    <article className="interests-page">
+      <header className="interests-hero">
+        <p className="interests-kicker">PERSONAL ARCHIVE / OTHER INTERESTS</p>
+        <h1>Dance</h1>
+        <p className="interests-lead">Core member of K-pop / Hip-hop Dance Club</p>
+        <p className="interests-description">10 years of ballet &amp; 6 years of hip-hop</p>
+      </header>
+      <section className="interests-section">
+        <div className="interests-video-grid">
+          <InterestVideo title="NEON — A2O LITE" src={neonVideo} poster={neonPoster} />
+          <InterestVideo title="Get a Guitar — RIIZE" src={getAGuitarVideo} poster={getAGuitarPoster} />
+          <InterestVideo title="Get a Guitar — Solo" src={getAGuitarSoloVideo} poster={getAGuitarSoloPoster} portrait />
+          <InterestVideo title="DUH — P1Harmony" src={duhVideo} poster={duhPoster} portrait />
+        </div>
+      </section>
+    </article>
+  )
+}
+
+const fieldTripPhotos = [
+  { src: fieldTripSuzhou, label: 'Shizishan (Lion Mountain), Suzhou — Geography club group' },
+  { src: fieldTripWuhanMinerals, label: 'Rock and mineral specimens, China University of Geosciences, Wuhan' },
+  { src: fieldTripWuhanGroup, label: '2025 Geography Club field trip, Wuhan' },
+]
+
+const observationDrawings = [
+  { src: drawing1, label: 'Street perspective study' },
+  { src: drawing2, label: 'Canal town watercolor study' },
+  { src: drawing3, label: 'Street observation — overhead view' },
+  { src: drawing4, label: 'Architectural detail — pencil study' },
+  { src: drawing5, label: 'E-bikes in a narrow lane' },
+]
+
+function GeographyPage() {
+  const [zoomed, setZoomed] = useState(null)
+  const dialog = useRef(null)
+  function enlarge(item) {
+    setZoomed(item)
+    dialog.current.showModal()
+  }
+  function gallery(items, className) {
+    return <div className={className}>{items.map((item) => (
+      <figure className="interests-figure" key={item.src}>
+        <button type="button" onClick={() => enlarge(item)} aria-label={'Enlarge ' + item.label}>
+          <img src={item.src} alt={item.label} loading="lazy" />
+        </button>
+        <figcaption>{item.label}</figcaption>
+      </figure>
+    ))}</div>
+  }
+  return (
+    <article className="interests-page">
+      <header className="interests-hero">
+        <p className="interests-kicker">PERSONAL ARCHIVE / OTHER INTERESTS</p>
+        <h1>Geographical observations</h1>
+        <p className="interests-lead">Fieldwork, urban observation, and drawing.</p>
+      </header>
+      <section className="interests-section">
+        <div className="interests-section-heading"><span>01</span><h2>Geography field trips</h2></div>
+        <p>As the <strong>Geography Class Representative</strong> and <strong>Geography Club President</strong>, I organized and led two field trips.</p>
+        <p>The first was to <strong>China University of Geosciences</strong> in <strong>Wuhan</strong>, where we explored an extensive collection of rock and mineral specimens, conducted experiments, and spoke with university graduates working in the jewelry industry.</p>
+        <p>Our second trip was to <strong>Shizishan</strong> in <strong>Suzhou</strong>, joined by geography students from Grades 10 to 12.</p>
+        {gallery(fieldTripPhotos, 'interests-gallery')}
+      </section>
+      <section className="interests-section">
+        <div className="interests-section-heading"><span>02</span><h2>Observation Drawings</h2></div>
+        <p>I enjoy <strong>observing cities</strong> and capturing their everyday details through drawing. This collection includes sketches from my fieldwork in <strong>Tongli Ancient Town</strong> and observations made while exploring <strong>Macau</strong>. Through drawing, I pay closer attention to street layouts, architecture, and how people interact with their surroundings, discovering details that might otherwise go unnoticed.</p>
+        {gallery(observationDrawings, 'interests-drawings')}
+      </section>
+      <dialog className="spatial-dialog" ref={dialog} aria-label="Enlarged geography image" onClose={() => setZoomed(null)}>
+        <form method="dialog"><button>Close ×</button></form>
+        {zoomed && <figure><img src={zoomed.src} alt={zoomed.label} /><figcaption>{zoomed.label}</figcaption></figure>}
+      </dialog>
+    </article>
+  )
+}
+
+function MusicPage() {
+  return (
+    <article className="interests-page">
+      <header className="interests-hero interests-hero--music">
+        <p className="interests-kicker">PERSONAL ARCHIVE / OTHER INTERESTS</p>
+        <h1>Music</h1>
+        <p className="interests-lead">13 years of Piano</p>
+      </header>
+      <section className="interests-section interests-section--music">
+        <div className="interests-music-list">
+          <div className="interests-music-item">
+            <div><h3>Piano Performance</h3><p>Polonaise – Piano</p></div>
+            <InterestVideo title="Polonaise – Piano" src={polonaiseVideo} poster={polonaisePoster} showCaption={false} />
+          </div>
+          <div className="interests-music-item">
+            <div><h3>Rap</h3><p>SFLS’s Top 10 Singers — Third Place · Woke Up</p></div>
+            <InterestVideo title="Woke Up — Cover Clip" src={wokeUpVideo} poster={wokeUpPoster} portrait showCaption={false} />
+          </div>
+        </div>
+      </section>
+    </article>
+  )
+}
+
+function TongliResearch() {
+  const [zoomed, setZoomed] = useState(null)
+  const dialog = useRef(null)
+  const studies = [
+    {
+      number: '01', title: 'GIS mapped distribution of conflicts', note: 'Mapping where pedestrian and e-bike conflicts occur across the historic town.',
+      layout: 'wide',
+      images: [{ src: tongliGis, label: 'GIS mapped distribution of conflicts in Tongli Ancient Town' }],
+    },
+    {
+      number: '02', title: 'Street width measuring', note: 'On-site measurements documenting the limited width of shared streets.',
+      layout: 'pair',
+      images: [
+        { src: tongliWidth1, label: 'Measuring the width of a shared street in Tongli Ancient Town' },
+        { src: tongliWidth2, label: 'Recording paving and passage dimensions on site' },
+      ],
+    },
+    {
+      number: '03', title: 'iPad-drawn map of main areas', note: 'A spatial overview of key streets, activity nodes and research areas.',
+      layout: 'portrait',
+      images: [{ src: tongliIpadMap, label: 'iPad-drawn map of main areas in Tongli Ancient Town' }],
+    },
+    {
+      number: '04', title: 'Activity record', note: 'Observations of how different groups use the streets throughout the day.',
+      layout: 'portrait',
+      images: [{ src: tongliActivity, label: 'Activity record: pedestrian dwell time, rest areas and delivery rider routes' }],
+    },
+    {
+      number: '05', title: 'Survey results (N=320)', note: 'Questionnaire findings on street use, perceived conflicts and user needs.',
+      layout: 'charts',
+      images: [
+        { src: tongliSurveyRelationship, label: 'Relationship to Tongli Ancient Town — survey results (N=320)' },
+        { src: tongliSurveyConflicts, label: 'Perceived seriousness and most troublesome spaces — survey results (N=320)' },
+        { src: tongliSurveyTime, label: 'Time periods of pedestrian–vehicle conflicts — survey results (N=320)' },
+      ],
+    },
+  ]
+
+  function enlarge(item) {
+    setZoomed(item)
+    dialog.current.showModal()
+  }
+
+  return (
+    <article className="tongli-article">
+      <header className="tongli-hero">
+        <p className="tongli-kicker">RESEARCH / URBAN STUDIES</p>
+        <h1>Tongli Research</h1>
+        <p className="tongli-subtitle">Pedestrian–e-bike conflicts</p>
+        <p className="tongli-intro">
+          Who gets to use a street when everyone has a legitimate reason to be there? In my hometown, <strong>Tongli Ancient Town</strong>, tourists, residents, shop owners, and e-bike riders share narrow historic streets, often with competing needs. Through this <strong>4-month research</strong>, I discovered that these conflicts result not simply from traffic congestion, but from competing demands for limited public space. In response, I proposed time-based traffic management and spatial separation, and designed <a href="#05-urban-balance">Urban Balance</a>.
+        </p>
+      </header>
+      <div className="tongli-study-list">
+        {studies.map((study) => (
+          <section className="tongli-study" key={study.number}>
+            <div className="tongli-study-heading">
+              <span>{study.number}</span>
+              <div><h2>{study.title}</h2><p>{study.note}</p></div>
+            </div>
+            <div className={'tongli-media-grid tongli-media-grid--' + study.layout}>
+              {study.images.map((item) => (
+                <figure className="tongli-figure" key={item.src}>
+                  <button type="button" onClick={() => enlarge(item)} aria-label={'Enlarge ' + item.label}>
+                    <img src={item.src} alt={item.label} />
+                  </button>
+                  <figcaption>{item.label}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+      <footer className="tongli-outcome">
+        <span>RESEARCH OUTCOME</span>
+        <h2>From understanding street conflicts to proposing spatial intervention.</h2>
+        <p>The findings informed the development of Urban Balance, a foldable modular street installation designed to support safer and more flexible use of shared streets.</p>
+        <a href="#05-urban-balance">Explore Urban Balance ↗</a>
+      </footer>
+      <dialog className="spatial-dialog" ref={dialog} aria-label="Enlarged Tongli Research image" onClose={() => setZoomed(null)}>
+        <form method="dialog"><button>Close ×</button></form>
+        {zoomed && <figure><img src={zoomed.src} alt={zoomed.label} /><figcaption>{zoomed.label}</figcaption></figure>}
+      </dialog>
+    </article>
+  )
+}
+
+function UrbanBalance() {
+  const [zoomed, setZoomed] = useState(null)
+  const dialog = useRef(null)
+
+  function enlarge(item) {
+    setZoomed(item)
+    dialog.current.showModal()
+  }
+
+  const sketch = { src: urbanBalanceSketch, label: 'Site analysis sketch: pedestrian rest area, delivery rider rest area and conflict zones' }
+  const simulation = [
+    { src: urbanBalanceRender, label: 'Urban Balance installation rendered in street context' },
+    { src: urbanBalanceDiagram, label: 'Four modular configurations of Urban Balance' },
+  ]
+
+  return (
+    <article className="urban-balance-article">
+      <header className="urban-balance-hero">
+        <p className="urban-balance-kicker">SPATIAL DESIGN / URBAN INTERVENTION</p>
+        <h1>Urban Balance</h1>
+        <p className="urban-balance-intro">
+          Based on my <strong>Tongli research</strong>, I designed <strong>Urban Balance</strong>, a foldable modular street installation that separates pedestrian and e-bike flows while providing seating and parking spaces. Invited by the local government, I presented my research and proposal.
+        </p>
+      </header>
+
+      <section className="urban-balance-media-section">
+        <div className="urban-balance-media-heading">
+          <span className="urban-balance-index">01</span>
+          <div>
+            <h2>1:5 Arduino Prototype</h2>
+            <p>Physical prototype and interaction demonstration</p>
+          </div>
+        </div>
+        <div className="urban-balance-video-wrap">
+          <video className="urban-balance-video" src={urbanBalanceVideo} poster={urbanBalancePoster} controls playsInline preload="metadata" aria-label="1:5 Arduino prototype" />
+        </div>
+      </section>
+
+      <section className="urban-balance-media-section urban-balance-simulation">
+        <div className="urban-balance-media-heading">
+          <span className="urban-balance-index">02</span>
+          <div>
+            <h2>Simulation</h2>
+            <p>Spatial arrangement and street-use scenario</p>
+          </div>
+        </div>
+        <div className="urban-balance-gallery urban-balance-gallery--sketch">
+          <figure className="tongli-figure">
+            <button type="button" onClick={() => enlarge(sketch)} aria-label={'Enlarge ' + sketch.label}>
+              <img src={sketch.src} alt={sketch.label} />
+            </button>
+            <figcaption>{sketch.label}</figcaption>
+          </figure>
+        </div>
+        <div className="urban-balance-gallery urban-balance-gallery--pair">
+          {simulation.map((item) => (
+            <figure className="tongli-figure" key={item.src}>
+              <button type="button" onClick={() => enlarge(item)} aria-label={'Enlarge ' + item.label}>
+                <img src={item.src} alt={item.label} />
+              </button>
+              <figcaption>{item.label}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+      <dialog className="spatial-dialog" ref={dialog} aria-label="Enlarged Urban Balance image" onClose={() => setZoomed(null)}>
+        <form method="dialog"><button>Close ×</button></form>
+        {zoomed && <figure><img src={zoomed.src} alt={zoomed.label} /><figcaption>{zoomed.label}</figcaption></figure>}
+      </dialog>
+    </article>
+  )
+}
+
+function closeOtherMenus(event) {
+  if (!event.currentTarget.open) return
+  document.querySelectorAll('.archive-header details.spatial-nav[open]').forEach((menu) => {
+    if (menu !== event.currentTarget) menu.open = false
+  })
+}
+
+function App() {
+  const [page, setPage] = useState(() => window.location.hash.slice(1))
+  const headerRef = useRef(null)
+  const pendingAnchor = useRef(null)
+  const category = Object.hasOwn(categories, page) ? categories[page] : null
+  const theme = spatialThemes.find(({ id }) => id === page)
+  const isSpatial = Boolean(theme) || page === '05-urban-balance'
+  const isEditorial = page === 'trendsetters' || page === 'ihosa-psa' || page === 'school-musical'
+  const rootClass = [
+    'archive',
+    !category && !theme && page !== 'about' ? 'archive-home' : '',
+    isSpatial ? 'archive-spatial' : '',
+    isEditorial ? 'archive-editorial' : '',
+  ].filter(Boolean).join(' ')
+
+  useEffect(() => {
+    function closeMenusOutside(event) {
+      if (event.target.closest('.archive-header nav')) return
+      document.querySelectorAll('.archive-header details.spatial-nav[open]').forEach((menu) => {
+        menu.open = false
+      })
+    }
+    document.addEventListener('click', closeMenusOutside)
+    return () => document.removeEventListener('click', closeMenusOutside)
+  }, [])
+
+  useEffect(() => {
+    function updatePage() {
+      const nextPage = window.location.hash.slice(1)
+      setPage(nextPage)
+      if (Object.hasOwn(categories, nextPage) || spatialThemes.some(({ id }) => id === nextPage)) window.scrollTo(0, 0)
+    }
+
+    window.addEventListener('hashchange', updatePage)
+    return () => window.removeEventListener('hashchange', updatePage)
+  }, [])
+
+  useEffect(() => {
+    const anchor = pendingAnchor.current
+    pendingAnchor.current = null
+    if (!anchor) return
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(workAnchor(anchor))?.scrollIntoView({ block: 'start' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [page])
+
+  useEffect(() => {
+    const header = headerRef.current
+    let previous = Math.max(0, window.scrollY)
+    let direction = 0
+    let distance = 0
+    delete header.dataset.hidden
+
+    function updateHeader() {
+      const current = Math.max(0, window.scrollY)
+      const delta = current - previous
+      previous = current
+      if (!delta) return
+      if (Math.sign(delta) !== direction) {
+        direction = Math.sign(delta)
+        distance = 0
+      }
+      distance += Math.abs(delta)
+      if (current < 12 || (direction < 0 && distance >= 5)) delete header.dataset.hidden
+      if (direction > 0 && distance > 16 && current > header.offsetHeight && !header.matches(':focus-within, :has(details[open])')) header.dataset.hidden = 'true'
+    }
+
+    window.addEventListener('scroll', updateHeader, { passive: true })
+    return () => window.removeEventListener('scroll', updateHeader)
+  }, [page])
+
+  return (
+    <div className={rootClass} id="home">
+      <header className="archive-header" ref={headerRef}>
+        <h1>
+          <a href="#home" aria-current={!category && !theme ? 'page' : undefined}>
+            Cecilia Ma <span>— Personal Archive</span>
+          </a>
+        </h1>
+
+        <nav aria-label="Portfolio">
+          <details className="spatial-nav" onToggle={closeOtherMenus}>
+            <summary>Architecture Portfolio</summary>
+            <div className="spatial-menu">
+              {architectureThemes.map(({ id, name }) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  aria-current={theme?.id === id ? 'page' : undefined}
+                  onClick={(event) => { event.currentTarget.closest('details').open = false }}
+                >
+                  {name}
+                </a>
+              ))}
+            </div>
+          </details>
+
+          <details className="spatial-nav" onToggle={closeOtherMenus}>
+            <summary>Research</summary>
+            <div className="spatial-menu">
+              {[
+                ['yuanpei-research', 'Yuanpei Project'],
+                ['tongli-research', 'Tongli Research'],
+                ['hip-hop-city', 'Hip-Hop & City'],
+              ].map(([id, label]) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  aria-current={page === id ? 'page' : undefined}
+                  onClick={(event) => { event.currentTarget.closest('details').open = false }}
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+          </details>
+
+          <details className="spatial-nav" onToggle={closeOtherMenus}>
+            <summary>Fashion &amp; Media</summary>
+            <div className="spatial-menu">
+              {['trendsetters', 'ihosa-psa', 'school-musical'].map((id) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  aria-current={page === id ? 'page' : undefined}
+                  onClick={(event) => { event.currentTarget.closest('details').open = false }}
+                >
+                  {categories[id]}
+                </a>
+              ))}
+            </div>
+          </details>
+
+          <details className="spatial-nav" onToggle={closeOtherMenus}>
+            <summary aria-current={page.startsWith('interest-') ? 'page' : undefined}>Other Interests</summary>
+            <div className="spatial-menu">
+              {[
+                ['interest-geography', 'Geographical observations'],
+                ['interest-dance', 'Dance'],
+                ['interest-music', 'Music'],
+              ].map(([id, label]) => (
+                <a key={id} href={`#${id}`} aria-current={page === id ? 'page' : undefined}
+                  onClick={(event) => { event.currentTarget.closest('details').open = false }}>
+                  {label}
+                </a>
+              ))}
+            </div>
+          </details>
+          <a href="#about" aria-current={page === 'about' ? 'page' : undefined}>About</a>
+        </nav>
+      </header>
+
+      <main>
+        {theme ? (
+          <SpatialDesign key={theme.id} theme={theme} />
+        ) : (page === 'research' || page === 'yuanpei-research') ? (
+          <ScentWalk />
+        ) : page === '05-urban-balance' ? (
+          <UrbanBalance />
+        ) : page === 'hip-hop-city' ? (
+          <HipHopCity />
+        ) : page === 'tongli-research' ? (
+          <TongliResearch />
+        ) : page === 'trendsetters' ? (
+          <MediaEditorial photos={trendPhotos} report={trendReport} />
+        ) : page === 'ihosa-psa' ? (
+          <MediaEditorial key="hosa" video={hosaVideo} poster={hosaCover} />
+        ) : page === 'school-musical' ? (
+          <MediaEditorial key="musical" video={musicalVideo} musical />
+        ) : page === 'interest-dance' ? (
+          <DancePage />
+        ) : page === 'interest-geography' ? (
+          <GeographyPage />
+        ) : page === 'interest-music' ? (
+          <MusicPage />
+        ) : page === 'about' ? (
+          <AboutPage />
+        ) : category ? (
+          <section className="archive-section" id={page}>
+            <h2>{category}</h2>
+          </section>
+        ) : (
+          <HomeCarousel onOpenProject={(work) => { pendingAnchor.current = work || null }} />
+
+        )}
+      </main>
+    </div>
+  )
+}
+
+export default App
