@@ -95,6 +95,12 @@ function PlateFrame({ item, children }) {
   )
 }
 
+function DetailsLine({ text }) {
+  const match = text.match(/^(.*?)(\s*·\s*\d+\s*×\s*\d+\s*×\s*\d+\s*cm\s*·\s*\d{4}[^·]*)$/)
+  if (!match) return text
+  return <>{match[1]}<span className="spatial-details-meta">{match[2]}</span></>
+}
+
 export default function SpatialDesign({ theme }) {
   const dialogRef = useRef(null)
   const [zoomed, setZoomed] = useState(null)
@@ -113,7 +119,7 @@ export default function SpatialDesign({ theme }) {
           className={work.dark ? 'spatial-work spatial-work--dark' : 'spatial-work'}
         >
           <h2>{work.title}</h2>
-          {work.details && <p className="spatial-details">{work.details}</p>}
+          {work.details && <p className="spatial-details"><DetailsLine text={work.details} /></p>}
           {work.description && <p className="spatial-description">{work.description}</p>}
           {work.plates.map((plate, index) => (
             <PlateFrame key={index} item={plate}>
