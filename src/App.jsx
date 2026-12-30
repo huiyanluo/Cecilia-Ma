@@ -709,6 +709,7 @@ function App() {
                 <img src={aboutPortrait} alt="Cecilia Ma" />
               </figure>
             </section>
+            <div className="home-selected-divider" aria-hidden="true">Selected Project</div>
             <HomeCarousel onOpenProject={(work) => { pendingAnchor.current = work || null }} />
           </>
         )}

@@ -471,3 +471,49 @@
 .spatial-group--cube-spread .spatial-group--details { margin: 0; width: 100%; max-width: none; }
 .spatial-group--cube-spread .spatial-views--final { margin: 0; width: 100%; }
 .spatial-group--cube-spread .spatial-views--final .spatial-view-images .spatial-image button:not(.spatial-crop) img { height: min(76svh, 56rem); }
+
+/* Flat process plates — all images shown together, no thumbnail switcher */
+.spatial-group--flat {
+  width: min(100%, 58rem);
+  max-width: none;
+  margin-inline: auto;
+}
+
+.spatial-group--flat .spatial-grid {
+  gap: clamp(0.5rem, 1.5vw, 1.25rem);
+}
+
+.spatial-group--flat .spatial-image button:not(.spatial-crop) img {
+  width: 100%;
+  height: auto;
+  max-height: min(55svh, 30rem);
+  object-fit: contain;
+}
+
+.spatial-group--flat-top {
+  width: min(100%, 34rem);
+  max-width: none;
+  margin-inline: auto;
+}
+
+.spatial-group--river-flat .spatial-grid {
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.spatial-group--river-flat .spatial-grid .spatial-group .spatial-grid {
+  gap: clamp(0.3rem, 0.8vw, 0.6rem);
+}
+
+.spatial-group--river-flat .spatial-image button:not(.spatial-crop) img {
+  max-height: min(20svh, 11rem);
+}
+
+.spatial-group--obstacles {
+  width: min(100%, 70rem);
+  max-width: none;
+  margin-inline: auto;
+}
+
+.spatial-group--obstacles .spatial-grid {
+  gap: clamp(0.5rem, 1.5vw, 1.25rem);
+}
