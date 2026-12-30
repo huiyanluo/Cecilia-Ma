@@ -21,6 +21,11 @@ import urbanBalancePoster from '../assets/research/urban-balance/images/prototyp
 import urbanBalanceSketch from '../assets/research/urban-balance/images/simulation-sketch.jpg'
 import urbanBalanceRender from '../assets/research/urban-balance/images/simulation-render.jpg'
 import urbanBalanceDiagram from '../assets/research/urban-balance/images/simulation-diagram.jpg'
+import rider01 from '../assets/research/urban-balance/images/rider-01.png'
+import rider02 from '../assets/research/urban-balance/images/rider-02.png'
+import rider03 from '../assets/research/urban-balance/images/rider-03.png'
+import rider04 from '../assets/research/urban-balance/images/rider-04.png'
+import rider05 from '../assets/research/urban-balance/images/rider-05.png'
 import trendsettersCover from '../assets/fashion-and-media/trendsetters/images/TRENDSETTERS 25-26上学期学期末总结(1)_05.png'
 import hosaCover from '../assets/fashion-and-media/hosa-psa/images/微信图片_20261205150626_468_80.jpg'
 import neonVideo from '../assets/other-interests/dance/videos/NEON-A2O-lite.mp4'
@@ -492,11 +497,16 @@ function UrbanBalance() {
     dialog.current.showModal()
   }
 
-  const sketch = { src: urbanBalanceSketch, label: 'Site analysis sketch: pedestrian rest area, delivery rider rest area and conflict zones' }
-  const simulation = [
-    { src: urbanBalanceDiagram, label: 'Four modular configurations of Urban Balance' },
-    { src: urbanBalanceRender, label: 'Urban Balance installation rendered in street context' },
+  const riderPhotos = [
+    { src: rider01, label: 'Delivery rider riding along a street at night' },
+    { src: rider02, label: 'Delivery rider waiting at a pickup point' },
+    { src: rider03, label: 'Delivery rider checking an order on the phone' },
+    { src: rider04, label: 'Delivery rider passing through a narrow lane' },
+    { src: rider05, label: 'Two delivery riders sharing a side street' },
   ]
+  const sketch = { src: urbanBalanceSketch, label: 'Site analysis sketch: pedestrian rest area, delivery rider rest area and conflict zones' }
+  const diagram = { src: urbanBalanceDiagram, label: 'Four modular configurations of Urban Balance' }
+  const render = { src: urbanBalanceRender, label: 'Urban Balance installation rendered in street context' }
 
   return (
     <article className="urban-balance-article">
@@ -508,9 +518,45 @@ function UrbanBalance() {
         </p>
       </header>
 
+      <section className="urban-balance-media-section urban-balance-photography">
+        <div className="urban-balance-photo-layout">
+          <div className="urban-balance-photo-copy">
+            <span className="urban-balance-index">01</span>
+            <h2>Photographic Series</h2>
+            <p>This photographic series documents the daily routines of food delivery riders, capturing moments of order pickup and delivery at different times of the day.</p>
+          </div>
+          <div className="urban-balance-photos">
+            <figure className="tongli-figure urban-balance-photo">
+              <button type="button" onClick={() => enlarge(riderPhotos[0])} aria-label={'Enlarge ' + riderPhotos[0].label}>
+                <img src={riderPhotos[0].src} alt={riderPhotos[0].label} loading="lazy" />
+              </button>
+            </figure>
+            <div className="urban-balance-photo-row">
+              {riderPhotos.slice(1, 4).map((item) => (
+                <figure className="tongli-figure urban-balance-photo" key={item.src}>
+                  <button type="button" onClick={() => enlarge(item)} aria-label={'Enlarge ' + item.label}>
+                    <img src={item.src} alt={item.label} loading="lazy" />
+                  </button>
+                </figure>
+              ))}
+            </div>
+            <figure className="tongli-figure urban-balance-photo urban-balance-photo--last">
+              <button type="button" onClick={() => enlarge(riderPhotos[4])} aria-label={'Enlarge ' + riderPhotos[4].label}>
+                <img src={riderPhotos[4].src} alt={riderPhotos[4].label} loading="lazy" />
+              </button>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* Reserved slot for the unfinished physical model — add its images here when ready */}
+      <section className="urban-balance-media-section urban-balance-model-section" aria-label="Model space reserved">
+        <div className="urban-balance-model-slot" />
+      </section>
+
       <section className="urban-balance-media-section">
         <div className="urban-balance-media-heading">
-          <span className="urban-balance-index">01</span>
+          <span className="urban-balance-index">03</span>
           <div>
             <h2>1:5 Arduino Prototype</h2>
             <p>Physical prototype and interaction demonstration</p>
@@ -523,7 +569,7 @@ function UrbanBalance() {
 
       <section className="urban-balance-media-section urban-balance-simulation">
         <div className="urban-balance-media-heading">
-          <span className="urban-balance-index">02</span>
+          <span className="urban-balance-index">04</span>
           <div>
             <h2>Simulation</h2>
             <p>Spatial arrangement and street-use scenario</p>
@@ -537,15 +583,21 @@ function UrbanBalance() {
             <figcaption>{sketch.label}</figcaption>
           </figure>
         </div>
-        <div className="urban-balance-gallery urban-balance-gallery--pair">
-          {simulation.map((item) => (
-            <figure className="tongli-figure" key={item.src}>
-              <button type="button" onClick={() => enlarge(item)} aria-label={'Enlarge ' + item.label}>
-                <img src={item.src} alt={item.label} />
-              </button>
-              <figcaption>{item.label}</figcaption>
-            </figure>
-          ))}
+        <div className="urban-balance-gallery urban-balance-gallery--diagram">
+          <figure className="tongli-figure">
+            <button type="button" onClick={() => enlarge(diagram)} aria-label={'Enlarge ' + diagram.label}>
+              <img src={diagram.src} alt={diagram.label} />
+            </button>
+            <figcaption>{diagram.label}</figcaption>
+          </figure>
+        </div>
+        <div className="urban-balance-gallery urban-balance-gallery--render">
+          <figure className="tongli-figure">
+            <button type="button" onClick={() => enlarge(render)} aria-label={'Enlarge ' + render.label}>
+              <img src={render.src} alt={render.label} />
+            </button>
+            <figcaption>{render.label}</figcaption>
+          </figure>
         </div>
       </section>
       <dialog className="spatial-dialog" ref={dialog} aria-label="Enlarged Urban Balance image" onClose={() => setZoomed(null)}>

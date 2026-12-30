@@ -132,6 +132,16 @@ export const spatialThemes = [
           { layout: 'model-spread chapter-finish', ...row('0.55fr 1.45fr', photo('design-sketch-web', 'Design Process Sketch'), photo('图层 0', 'Overall Model')) },
         ],
       },
+      {
+        title: 'Interlock',
+        details: 'Inspired by traditional Chinese mortise-and-tenon joinery, I designed three components with complementary shapes that interlock to form a single three-dimensional module. By repeating and connecting these modules horizontally and vertically, I explored how repetition generates spatial order and complexity.',
+        plates: [
+          { layout: 'interlock', ...row('1fr', 'interlock-1') },
+          { layout: 'interlock', ...row('1fr 1fr', 'interlock-2', 'interlock-3') },
+          { layout: 'interlock', ...row('1fr 1fr', 'interlock-4', 'interlock-5') },
+          { layout: 'interlock-single', ...row('1fr', 'interlock-6') },
+        ],
+      },
     ],
   },
   {
@@ -145,7 +155,7 @@ export const spatialThemes = [
           { layout: 'spread', ...row('0.85fr 1.15fr', photo('一张实拍delta', 'Inspiration: Colorado River Delta'),
               { label: 'Dot Diagram: River Branching', ...row('repeat(3, 1fr)', '1', '2', '3', '4', '5', '6', '7', '8', '9') },
           ) },
-          { layout: 'spread', ...row('0.8fr 1.2fr',
+          { layout: 'spread-analysis', ...row('0.65fr 1.35fr',
             { label: 'River sections', layout: 'river-flat', ...row('1fr',
               { label: 'Upstream · Steep slope and large elevation drop', ...row('repeat(3, 1fr)', '11', '_253_80', '_255_80') },
               { label: 'Midstream · River splits into channels', ...row('repeat(3, 1fr)', '22', '_254_80', '_256_80') },

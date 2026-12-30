@@ -825,8 +825,80 @@
 }
 
 .urban-balance-gallery--sketch { max-width: 28rem; }
-.urban-balance-gallery--pair { grid-template-columns: minmax(0, 1fr); max-width: 56rem; gap: 1.75rem; }
-.urban-balance-gallery--pair .tongli-figure img { aspect-ratio: auto; object-fit: contain; }
+.urban-balance-gallery--diagram { grid-template-columns: minmax(0, 1fr); max-width: 40rem; }
+.urban-balance-gallery--render { grid-template-columns: minmax(0, 1fr); max-width: 46rem; }
+.urban-balance-gallery--diagram .tongli-figure img,
+.urban-balance-gallery--render .tongli-figure img { aspect-ratio: auto; object-fit: contain; }
+
+.urban-balance-photo-layout {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.urban-balance-photo-copy {
+  position: sticky;
+  top: 5rem;
+}
+
+.urban-balance-photo-copy .urban-balance-index {
+  display: block;
+  padding-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+.urban-balance-photo-copy h2 {
+  margin: 0;
+  font-size: var(--section-title-size);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.urban-balance-photo-copy p {
+  margin: 0.85rem 0 0;
+  color: var(--lead-color);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.urban-balance-photos {
+  display: grid;
+  gap: clamp(0.6rem, 1.5vw, 1rem);
+}
+
+.urban-balance-photo-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1.2vw, 0.9rem);
+}
+
+.urban-balance-photo-row img {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.urban-balance-photo--last {
+  width: 66%;
+  margin-inline: auto;
+}
+
+.urban-balance-model-slot {
+  min-height: clamp(14rem, 26vw, 22rem);
+  border: 1px dashed #d6d4ce;
+  background: #faf9f6;
+}
+
+@media (max-width: 900px) {
+  .urban-balance-photo-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .urban-balance-photo-copy {
+    position: static;
+  }
+}
 
 @media (max-width: 700px) {
   .urban-balance-hero {
