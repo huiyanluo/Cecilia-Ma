@@ -66,7 +66,6 @@ export const spatialThemes = [
       {
         title: 'Woven into Nature',
         plates: [
-          { layout: 'hero', ...row('1fr', photo('项目一封面图（已p）', 'Final Model')) },
           { label: 'Leaf Overlap Analysis', layout: 'flat', ...row('repeat(3, 1fr)',
             photo('_195_80', 'Leaf Overlap Analysis I'),
             photo('_194_80', 'Leaf Overlap Analysis II'),
@@ -87,7 +86,10 @@ export const spatialThemes = [
                 { label: 'Bamboo Strips', ...row('repeat(3, 1fr)', crop('_229_80', '49% 57%', 1.03), crop('_230_80', '51% 57%', 1.03), crop('_231_80', '50% 58%', 1.04)) },
                 { label: 'Mixed Material', ...row('repeat(3, 1fr)', crop('图片编辑需求 (6)', '50% 65%', 1.07), crop('图片颜色修改 (1)', '51% 62%', 1.04), crop('图片颜色修改', '49% 66%', 1.06)) },
           ) },
-          { layout: 'flat-top', ...row('1fr', photo('俯视图已p', 'Top View')) },
+          { layout: 'woven', label: 'Woven into Nature views', views: [
+            view('Final Model', '项目一封面图（已p）'),
+            view('Top View', '俯视图已p'),
+          ] },
         ],
       },
     ],
@@ -143,7 +145,7 @@ export const spatialThemes = [
           { layout: 'spread', ...row('0.85fr 1.15fr', photo('一张实拍delta', 'Inspiration: Colorado River Delta'),
               { label: 'Dot Diagram: River Branching', ...row('repeat(3, 1fr)', '1', '2', '3', '4', '5', '6', '7', '8', '9') },
           ) },
-          { layout: 'spread', ...row('1.2fr 0.9fr',
+          { layout: 'spread', ...row('0.8fr 1.2fr',
             { label: 'River sections', layout: 'river-flat', ...row('1fr',
               { label: 'Upstream · Steep slope and large elevation drop', ...row('repeat(3, 1fr)', '11', '_253_80', '_255_80') },
               { label: 'Midstream · River splits into channels', ...row('repeat(3, 1fr)', '22', '_254_80', '_256_80') },

@@ -825,7 +825,8 @@
 }
 
 .urban-balance-gallery--sketch { max-width: 28rem; }
-.urban-balance-gallery--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 52rem; }
+.urban-balance-gallery--pair { grid-template-columns: minmax(0, 1fr); max-width: 56rem; gap: 1.75rem; }
+.urban-balance-gallery--pair .tongli-figure img { aspect-ratio: auto; object-fit: contain; }
 
 @media (max-width: 700px) {
   .urban-balance-hero {
@@ -834,10 +835,6 @@
 
   .urban-balance-intro {
     font-size: 1rem;
-  }
-
-  .urban-balance-gallery--pair {
-    grid-template-columns: 1fr;
   }
 }
 

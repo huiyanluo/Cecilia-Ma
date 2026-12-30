@@ -494,8 +494,8 @@ function UrbanBalance() {
 
   const sketch = { src: urbanBalanceSketch, label: 'Site analysis sketch: pedestrian rest area, delivery rider rest area and conflict zones' }
   const simulation = [
-    { src: urbanBalanceRender, label: 'Urban Balance installation rendered in street context' },
     { src: urbanBalanceDiagram, label: 'Four modular configurations of Urban Balance' },
+    { src: urbanBalanceRender, label: 'Urban Balance installation rendered in street context' },
   ]
 
   return (
