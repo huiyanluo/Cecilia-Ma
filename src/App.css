@@ -878,6 +878,10 @@
 .interests-video-item--portrait { max-width: 19rem; margin-inline: auto; }
 .interests-video-player { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #242321; }
 .interests-video-player--portrait { aspect-ratio: 9 / 16; }
+.interests-video-placeholder { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; background: #242321 center / cover no-repeat; overflow: hidden; }
+.interests-video-placeholder::before { position: absolute; inset: 0; content: ''; background: rgba(36, 35, 33, .58); }
+.interests-video-placeholder--portrait { aspect-ratio: 9 / 16; }
+.interests-video-placeholder span { position: relative; z-index: 1; padding: .45rem .9rem; background: #111a; color: #f5f3ec; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
 .interests-video-item figcaption { color: #55534c; font-size: .85rem; letter-spacing: .02em; }
 .interests-video { aspect-ratio: 16 / 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; background: #242321; color: #f5f3ec; text-align: center; }
 .interests-play { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid currentColor; border-radius: 50%; font-size: .8rem; }
@@ -908,7 +912,9 @@
 .interests-music-item { display: grid; grid-template-columns: 1fr; gap: 1.25rem; padding-top: 1.5rem; border-top: 1px solid #d9d6cd; }
 .interests-music-item:first-child { padding-top: 0; border-top: 0; }
 .interests-music-item .interests-video,
-.interests-music-item .interests-video-player { width: 100%; max-width: 34rem; margin-inline: auto; }
-.interests-music-item .interests-video-player--portrait { max-width: 19rem; }
+.interests-music-item .interests-video-player,
+.interests-music-item .interests-video-placeholder { width: 100%; max-width: 34rem; margin-inline: auto; }
+.interests-music-item .interests-video-player--portrait,
+.interests-music-item .interests-video-placeholder--portrait { max-width: 19rem; }
 .interests-music-item p { margin: 0; color: var(--subtitle-color); font-size: 0.875rem; line-height: 1.7; }
 @media (max-width: 700px) { .interests-hero { padding-bottom: 2rem; } .interests-music-item { gap: 1rem; } .interests-index { gap: .75rem 1.25rem; } }

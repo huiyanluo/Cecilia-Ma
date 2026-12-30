@@ -1,8 +1,6 @@
 
-import musicalVideo from '../assets/fashion-and-media/come alive/微信视频2026-12-06_145317_986.mp4'
 import MediaEditorial from './MediaEditorial'
 import hosaVideo from '../assets/fashion-and-media/hosa-psa/videos/微信视频2026-12-05_152617_698.mp4'
-import trendReport from '../assets/fashion-and-media/trendsetters/documents/TRENDSETTERS 25-26上学期学期末总结(1).pdf'
 import { useEffect, useRef, useState } from 'react'
 import cityCover from '../assets/spatial-design/01-over-visualized-city/images/微信图片_20261024182928_398_80.jpg'
 import natureCover from '../assets/spatial-design/02-nature-and-spatial-experience/images/项目一封面图（已p）.jpg'
@@ -33,7 +31,6 @@ import getAGuitarSoloVideo from '../assets/other-interests/dance/videos/Get-a-gu
 import getAGuitarSoloPoster from '../assets/other-interests/dance/images/Get-a-guitar-SOLO-poster.jpg'
 import duhVideo from '../assets/other-interests/dance/videos/DUH-P1harmony.mp4'
 import duhPoster from '../assets/other-interests/dance/images/DUH-poster.jpg'
-import polonaiseVideo from '../assets/other-interests/music/videos/Polonaise-Piano.mp4'
 import polonaisePoster from '../assets/other-interests/music/images/Polonaise-poster.jpg'
 import wokeUpVideo from '../assets/other-interests/music/videos/Woke-Up.mp4'
 import wokeUpPoster from '../assets/other-interests/music/images/Woke-Up-poster.jpg'
@@ -49,6 +46,19 @@ import SpatialDesign from './SpatialDesign'
 import ScentWalk from './ScentWalk'
 import { spatialThemes, workAnchor } from './spatialThemes'
 import './App.css'
+
+// 这三个媒体可从 GitHub 单独补传；文件缺失时页面留空位，补传后重新构建即自动显示。
+const optionalVideos = import.meta.glob(
+  ['../assets/other-interests/music/videos/*.mp4', '../assets/fashion-and-media/come alive/*.mp4'],
+  { eager: true, query: '?url', import: 'default' },
+)
+const optionalReports = import.meta.glob(
+  '../assets/fashion-and-media/trendsetters/documents/*.pdf',
+  { eager: true, query: '?url', import: 'default' },
+)
+const polonaiseVideo = optionalVideos['../assets/other-interests/music/videos/Polonaise-Piano.mp4']
+const musicalVideo = optionalVideos['../assets/fashion-and-media/come alive/微信视频2026-12-06_145317_986.mp4']
+const trendReport = optionalReports['../assets/fashion-and-media/trendsetters/documents/TRENDSETTERS 25-26上学期学期末总结(1).pdf']
 
 const architectureThemes = [...spatialThemes, { id: '05-urban-balance', name: 'Urban Balance' }]
 
@@ -233,8 +243,16 @@ function HipHopCity() {
 function InterestVideo({ title, src, poster, portrait, showCaption = true }) {
   return (
     <figure className={`interests-video-item${portrait ? ' interests-video-item--portrait' : ''}`}>
-      <video className={`interests-video-player${portrait ? ' interests-video-player--portrait' : ''}`}
-        src={src} poster={poster} controls playsInline preload="metadata" aria-label={title} />
+      {src ? (
+        <video className={`interests-video-player${portrait ? ' interests-video-player--portrait' : ''}`}
+          src={src} poster={poster} controls playsInline preload="metadata" aria-label={title} />
+      ) : (
+        <div className={`interests-video-placeholder${portrait ? ' interests-video-placeholder--portrait' : ''}`}
+          style={poster ? { backgroundImage: `url(${poster})` } : undefined}
+          role="img" aria-label={title + ' (video pending)'}>
+          <span>Video pending</span>
+        </div>
+      )}
       {showCaption && <figcaption>{title}</figcaption>}
     </figure>
   )

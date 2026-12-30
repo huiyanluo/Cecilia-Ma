@@ -23,9 +23,14 @@ export default function MediaEditorial({ photos, report, video, poster, musical 
     }}><img src={src} alt={label} loading="lazy" /></button>
   }
 
-  if (video) return (
+  if (musical || video) return (
     <section className="film-feature"><div className="psa-player">
-      {playing ? <video className="portfolio-video" src={video} poster={poster} controls autoPlay playsInline /> :
+      {!video ? (
+        <div className="psa-cover psa-cover--pending" role="img" aria-label="School Musical: Come Alive (video pending)">
+          <span className="film-cover-title">School Musical: Come Alive</span>
+          <span className="film-cover-play">Video pending</span>
+        </div>
+      ) : playing ? <video className="portfolio-video" src={video} poster={poster} controls autoPlay playsInline /> :
         <button type="button" className="psa-cover" onClick={() => setPlaying(true)}>
           {poster ? <img src={poster} alt="" /> : <video src={video + "#t=0.1"} muted playsInline preload="metadata" aria-hidden="true" />}
           <span className="film-cover-title">{musical ? "School Musical: Come Alive" : "iHOSA PSA: Small Habits, Big Impact"}</span>
@@ -69,7 +74,8 @@ export default function MediaEditorial({ photos, report, video, poster, musical 
       </section>
       <section className="editorial-spread">
         <div><h3>At the Booth</h3><p>The booth brought our display board, garments and handmade accessories together in one place. The term report documents this part of the club’s work in more detail.</p>
-          <a href={report} target="_blank" rel="noreferrer">Read the term report ↗</a>
+          {report ? <a href={report} target="_blank" rel="noreferrer">Read the term report ↗</a>
+            : <span className="editorial-pending">Term report pending</span>}
         </div>
         <div className="editorial-plates editorial-booth"><div className="editorial-booth-stack">{picture(image('finished'), captions.finished)}{picture(image('booth'), 'Club booth display')}</div>
           {picture(photos.find((src) => src.includes('_473_80')), 'Additional work from the club archive')}
