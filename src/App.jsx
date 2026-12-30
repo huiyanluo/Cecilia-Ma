@@ -1,6 +1,6 @@
 
 import MediaEditorial from './MediaEditorial'
-import hosaVideo from '../assets/fashion-and-media/hosa-psa/videos/微信视频2026-12-05_152617_698.mp4'
+import YouTubePlayer from './YouTubePlayer'
 import { useEffect, useRef, useState } from 'react'
 import cityCover from '../assets/spatial-design/01-over-visualized-city/images/微信图片_20261024182928_398_80.jpg'
 import natureCover from '../assets/spatial-design/02-nature-and-spatial-experience/images/项目一封面图（已p）.jpg'
@@ -16,7 +16,6 @@ import tongliSurveyRelationship from '../assets/research/tongli-research/images/
 import tongliSurveyConflicts from '../assets/research/tongli-research/images/survey-conflicts.jpg'
 import tongliSurveyTime from '../assets/research/tongli-research/images/survey-time.jpg'
 import aboutPortrait from '../assets/about/portrait.jpg'
-import urbanBalanceVideo from '../assets/research/urban-balance/videos/urban-balance-prototype.mp4'
 import urbanBalancePoster from '../assets/research/urban-balance/images/prototype-poster.jpg'
 import urbanBalanceSketch from '../assets/research/urban-balance/images/simulation-sketch.jpg'
 import urbanBalanceRender from '../assets/research/urban-balance/images/simulation-render.jpg'
@@ -28,16 +27,11 @@ import rider04 from '../assets/research/urban-balance/images/rider-04.png'
 import rider05 from '../assets/research/urban-balance/images/rider-05.png'
 import trendsettersCover from '../assets/fashion-and-media/trendsetters/images/TRENDSETTERS 25-26上学期学期末总结(1)_05.png'
 import hosaCover from '../assets/fashion-and-media/hosa-psa/images/微信图片_20261205150626_468_80.jpg'
-import neonVideo from '../assets/other-interests/dance/videos/NEON-A2O-lite.mp4'
 import neonPoster from '../assets/other-interests/dance/images/NEON-poster.jpg'
-import getAGuitarVideo from '../assets/other-interests/dance/videos/Get-a-guitar-RIIZE.mp4'
 import getAGuitarPoster from '../assets/other-interests/dance/images/Get-a-guitar-poster.jpg'
-import getAGuitarSoloVideo from '../assets/other-interests/dance/videos/Get-a-guitar-RIIZE-SOLO.mp4'
 import getAGuitarSoloPoster from '../assets/other-interests/dance/images/Get-a-guitar-SOLO-poster.jpg'
-import duhVideo from '../assets/other-interests/dance/videos/DUH-P1harmony.mp4'
 import duhPoster from '../assets/other-interests/dance/images/DUH-poster.jpg'
 import polonaisePoster from '../assets/other-interests/music/images/Polonaise-poster.jpg'
-import wokeUpVideo from '../assets/other-interests/music/videos/Woke-Up.mp4'
 import wokeUpPoster from '../assets/other-interests/music/images/Woke-Up-poster.jpg'
 import fieldTripSuzhou from '../assets/other-interests/geographical-explorations/images/field-trip-suzhou.jpg'
 import fieldTripWuhanMinerals from '../assets/other-interests/geographical-explorations/images/field-trip-wuhan-minerals.jpg'
@@ -52,17 +46,22 @@ import ScentWalk from './ScentWalk'
 import { spatialThemes, workAnchor } from './spatialThemes'
 import './App.css'
 
-// 这三个媒体可从 GitHub 单独补传；文件缺失时页面留空位，补传后重新构建即自动显示。
-const optionalVideos = import.meta.glob(
-  ['../assets/other-interests/music/videos/*.mp4', '../assets/fashion-and-media/come alive/*.mp4'],
-  { eager: true, query: '?url', import: 'default' },
-)
+// 所有视频统一使用 YouTube 外链；封面仍沿用本地海报图。
+const youtubeIds = {
+  musical: 'kAXIljgM2MI',       // 01 Come Alive
+  psa: '4oWSjBzKfeo',           // 02 iHOSA PSA
+  duh: 'aQPc0Zbmn2c',           // 03 Dance - DUH (Shorts)
+  guitarSolo: 'iOxDkOtOu8Q',    // 04 Dance - Get a Guitar (SOLO) (Shorts)
+  guitar: 'KcVoPjPJ85c',        // 05 Dance - Get a Guitar
+  neon: '3Q5IX-vl0pQ',          // 06 Dance - NEON A2O lite
+  piano: 'kwbRbCkWZNM',         // 07 Music - Polonaise Piano
+  rap: '1vLWS6Jf9Sk',           // 08 Music - Rap (Shorts)
+  urbanBalance: '41DO2l9_wKg',  // 09 Urban Balance Arduino Prototype
+}
 const optionalReports = import.meta.glob(
   '../assets/fashion-and-media/trendsetters/documents/*.pdf',
   { eager: true, query: '?url', import: 'default' },
 )
-const polonaiseVideo = optionalVideos['../assets/other-interests/music/videos/Polonaise-Piano.mp4']
-const musicalVideo = optionalVideos['../assets/fashion-and-media/come alive/微信视频2026-12-06_145317_986.mp4']
 const trendReport = optionalReports['../assets/fashion-and-media/trendsetters/documents/TRENDSETTERS 25-26上学期学期末总结(1).pdf']
 
 const architectureThemes = [...spatialThemes, { id: '05-urban-balance', name: 'Urban Balance' }]
@@ -280,19 +279,15 @@ function HipHopCity() {
 
 
 
-function InterestVideo({ title, src, poster, portrait, showCaption = true }) {
+function InterestVideo({ title, youtubeId, poster, portrait, showCaption = true }) {
   return (
     <figure className={`interests-video-item${portrait ? ' interests-video-item--portrait' : ''}`}>
-      {src ? (
-        <video className={`interests-video-player${portrait ? ' interests-video-player--portrait' : ''}`}
-          src={src} poster={poster} controls playsInline preload="metadata" aria-label={title} />
-      ) : (
-        <div className={`interests-video-placeholder${portrait ? ' interests-video-placeholder--portrait' : ''}`}
-          style={poster ? { backgroundImage: `url(${poster})` } : undefined}
-          role="img" aria-label={title + ' (video pending)'}>
-          <span>Video pending</span>
-        </div>
-      )}
+      <YouTubePlayer
+        id={youtubeId}
+        title={title}
+        poster={poster}
+        className={`interests-video-player${portrait ? ' interests-video-player--portrait' : ''}`}
+      />
       {showCaption && <figcaption>{title}</figcaption>}
     </figure>
   )
@@ -309,10 +304,10 @@ function DancePage() {
       </header>
       <section className="interests-section">
         <div className="interests-video-grid">
-          <InterestVideo title="NEON — A2O LITE" src={neonVideo} poster={neonPoster} />
-          <InterestVideo title="Get a Guitar — RIIZE" src={getAGuitarVideo} poster={getAGuitarPoster} />
-          <InterestVideo title="Get a Guitar — Solo" src={getAGuitarSoloVideo} poster={getAGuitarSoloPoster} portrait />
-          <InterestVideo title="DUH — P1Harmony" src={duhVideo} poster={duhPoster} portrait />
+          <InterestVideo title="NEON — A2O LITE" youtubeId={youtubeIds.neon} poster={neonPoster} />
+          <InterestVideo title="Get a Guitar — RIIZE" youtubeId={youtubeIds.guitar} poster={getAGuitarPoster} />
+          <InterestVideo title="Get a Guitar — Solo" youtubeId={youtubeIds.guitarSolo} poster={getAGuitarSoloPoster} portrait />
+          <InterestVideo title="DUH — P1Harmony" youtubeId={youtubeIds.duh} poster={duhPoster} portrait />
         </div>
       </section>
     </article>
@@ -389,11 +384,11 @@ function MusicPage() {
         <div className="interests-music-list">
           <div className="interests-music-item">
             <div><h3>Piano Performance</h3><p>Polonaise – Piano</p></div>
-            <InterestVideo title="Polonaise – Piano" src={polonaiseVideo} poster={polonaisePoster} showCaption={false} />
+            <InterestVideo title="Polonaise – Piano" youtubeId={youtubeIds.piano} poster={polonaisePoster} showCaption={false} />
           </div>
           <div className="interests-music-item">
             <div><h3>Rap</h3><p>SFLS’s Top 10 Singers — Third Place · Woke Up</p></div>
-            <InterestVideo title="Woke Up — Cover Clip" src={wokeUpVideo} poster={wokeUpPoster} portrait showCaption={false} />
+            <InterestVideo title="Woke Up — Cover Clip" youtubeId={youtubeIds.rap} poster={wokeUpPoster} portrait showCaption={false} />
           </div>
         </div>
       </section>
@@ -570,7 +565,12 @@ function UrbanBalance() {
           </div>
         </div>
         <div className="urban-balance-video-wrap">
-          <video className="urban-balance-video" src={urbanBalanceVideo} poster={urbanBalancePoster} controls playsInline preload="metadata" aria-label="1:5 Arduino prototype" />
+          <YouTubePlayer
+            id={youtubeIds.urbanBalance}
+            title="1:5 Arduino Prototype"
+            poster={urbanBalancePoster}
+            className="urban-balance-video"
+          />
         </div>
       </section>
 
@@ -743,9 +743,9 @@ function App() {
         ) : page === 'trendsetters' ? (
           <MediaEditorial photos={trendPhotos} report={trendReport} />
         ) : page === 'ihosa-psa' ? (
-          <MediaEditorial key="hosa" video={hosaVideo} poster={hosaCover} />
+          <MediaEditorial key="hosa" youtubeId={youtubeIds.psa} poster={hosaCover} />
         ) : page === 'school-musical' ? (
-          <MediaEditorial key="musical" video={musicalVideo} musical />
+          <MediaEditorial key="musical" youtubeId={youtubeIds.musical} musical />
         ) : page === 'interest-dance' ? (
           <DancePage />
         ) : page === 'interest-geography' ? (

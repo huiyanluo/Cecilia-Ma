@@ -991,7 +991,7 @@
 .interests-description { max-width: 52ch; }
 .interests-video-grid { display: grid; grid-template-columns: 1fr; gap: 2.25rem; max-width: 34rem; margin-inline: auto; }
 .interests-video-item { margin: 0; display: flex; flex-direction: column; gap: .75rem; }
-.interests-video-item--portrait { max-width: 19rem; margin-inline: auto; }
+.interests-video-item--portrait { width: 19rem; max-width: 100%; margin-inline: auto; }
 .interests-video-player { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #242321; }
 .interests-video-player--portrait { aspect-ratio: 9 / 16; }
 .interests-video-placeholder { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; background: #242321 center / cover no-repeat; overflow: hidden; }

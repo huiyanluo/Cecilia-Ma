@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { YouTubeFrame } from './YouTubePlayer'
 import './MediaEditorial.css'
 
 const images = import.meta.glob('../assets/fashion-and-media/trendsetters/editorial/*.jpg', { eager: true, query: '?url', import: 'default' })
@@ -10,7 +11,7 @@ const captions = {
   materials: 'Materials at the worktable', assembly: 'Arranging the display', finished: 'Finished accessory studies', booth: 'The January 8 booth',
 }
 
-export default function MediaEditorial({ photos, report, video, poster, musical }) {
+export default function MediaEditorial({ photos, report, youtubeId, poster, musical }) {
   const [playing, setPlaying] = useState(false)
   const [selected, setSelected] = useState(null)
   const dialog = useRef(null)
@@ -23,19 +24,27 @@ export default function MediaEditorial({ photos, report, video, poster, musical 
     }}><img src={src} alt={label} loading="lazy" /></button>
   }
 
-  if (musical || video) return (
+  if (musical || youtubeId) return (
     <section className="film-feature"><div className="psa-player">
-      {!video ? (
-        <div className="psa-cover psa-cover--pending" role="img" aria-label="School Musical: Come Alive (video pending)">
-          <span className="film-cover-title">School Musical: Come Alive</span>
-          <span className="film-cover-play">Video pending</span>
+      {playing ? (
+        <div className="psa-embed">
+          <YouTubeFrame
+            id={youtubeId}
+            title={musical ? 'School Musical: Come Alive' : 'iHOSA PSA: Small Habits, Big Impact'}
+          />
         </div>
-      ) : playing ? <video className="portfolio-video" src={video} poster={poster} controls autoPlay playsInline /> :
+      ) : poster ? (
         <button type="button" className="psa-cover" onClick={() => setPlaying(true)}>
-          {poster ? <img src={poster} alt="" /> : <video src={video + "#t=0.1"} muted playsInline preload="metadata" aria-hidden="true" />}
-          <span className="film-cover-title">{musical ? "School Musical: Come Alive" : "iHOSA PSA: Small Habits, Big Impact"}</span>
+          <img src={poster} alt="" />
+          <span className="film-cover-title">{musical ? 'School Musical: Come Alive' : 'Small Habits, Big Impact'}</span>
           <span className="film-cover-play">▶ Play film</span>
-        </button>}
+        </button>
+      ) : (
+        <button type="button" className="psa-cover psa-cover--pending" onClick={() => setPlaying(true)} aria-label="Play School Musical: Come Alive">
+          <span className="film-cover-title">School Musical: Come Alive</span>
+          <span className="film-cover-play">▶ Play film</span>
+        </button>
+      )}
     </div>
       {musical ? (
         <div>
