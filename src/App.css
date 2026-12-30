@@ -772,6 +772,22 @@
   font-weight: 650;
 }
 
+.urban-balance-addendum {
+  max-width: 760px;
+  margin-top: 1.25rem;
+  color: #5a5851;
+  font-size: 0.9375rem;
+  line-height: 1.85;
+}
+
+.urban-balance-addendum p {
+  margin: 0;
+}
+
+.urban-balance-addendum p + p {
+  margin-top: 0.75rem;
+}
+
 .urban-balance-media-section {
   padding: clamp(2.5rem, 6vw, 5rem) 0;
   border-bottom: 1px solid #dededb;

@@ -74,14 +74,61 @@
   letter-spacing: var(--title-tracking);
 }
 
-.spatial-details,
 .spatial-label,
 .spatial-figure figcaption {
   font-size: 0.8125rem;
 }
 
 .spatial-details {
+  max-width: min(100%, 70ch);
   margin: 0 0 1rem;
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.spatial-description {
+  max-width: min(100%, 70ch);
+  margin: 0 0 1.25rem;
+  color: var(--lead-color);
+  font-size: 0.9375rem;
+  line-height: 1.85;
+}
+
+.spatial-work--dark .spatial-description {
+  color: #d2cec6;
+}
+
+.spatial-note {
+  max-width: 26ch;
+  margin: 0;
+  color: var(--lead-color);
+  font-size: 0.9375rem;
+  line-height: 1.85;
+}
+
+.spatial-work--dark .spatial-note {
+  color: #d2cec6;
+}
+
+.spatial-note-body {
+  min-width: 0;
+}
+
+@media (min-width: 56rem) {
+  .spatial-note-frame {
+    display: grid;
+    gap: clamp(1.5rem, 3.5vw, 3rem);
+    align-items: center;
+    width: min(100%, 86rem);
+    margin-inline: auto;
+  }
+
+  .spatial-note-frame--left { grid-template-columns: 17rem minmax(0, 1fr); }
+  .spatial-note-frame--right { grid-template-columns: minmax(0, 1fr) 17rem; }
+}
+
+.spatial-work > .spatial-note-frame {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
 }
 
 .spatial-label {
@@ -533,10 +580,26 @@
   max-height: min(60svh, 34rem);
   object-fit: contain;
 }
-.spatial-group--interlock-single {
-  width: min(100%, 24rem);
+/* Portrait single module + three components, aligned to equal height (2:3 vs 3:2) */
+.spatial-group--interlock-pair {
+  width: min(100%, 66rem);
   max-width: none;
   margin-inline: auto;
+}
+.spatial-group--interlock-pair .spatial-grid {
+  grid-template-columns: 4fr 9fr;
+  align-items: stretch;
+  gap: clamp(0.6rem, 1.5vw, 1.25rem);
+}
+.spatial-group--interlock-pair .spatial-image button:not(.spatial-crop) img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+@media (max-width: 700px) {
+  .spatial-group--interlock-pair .spatial-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* River reflection analysis drawing — enlarged */

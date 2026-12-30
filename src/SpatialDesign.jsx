@@ -83,6 +83,18 @@ function Plate({ item, theme, onEnlarge, eager = false }) {
   )
 }
 
+function PlateFrame({ item, children }) {
+  if (!item.note) return children
+  const side = item.noteSide === 'right' ? 'right' : 'left'
+  const note = <p className="spatial-note">{item.note}</p>
+  const body = <div className="spatial-note-body">{children}</div>
+  return (
+    <div className={`spatial-note-frame spatial-note-frame--${side}`}>
+      {side === 'right' ? <>{body}{note}</> : <>{note}{body}</>}
+    </div>
+  )
+}
+
 export default function SpatialDesign({ theme }) {
   const dialogRef = useRef(null)
   const [zoomed, setZoomed] = useState(null)
@@ -102,8 +114,11 @@ export default function SpatialDesign({ theme }) {
         >
           <h2>{work.title}</h2>
           {work.details && <p className="spatial-details">{work.details}</p>}
+          {work.description && <p className="spatial-description">{work.description}</p>}
           {work.plates.map((plate, index) => (
-            <Plate key={index} item={plate} theme={theme.id} onEnlarge={enlarge} />
+            <PlateFrame key={index} item={plate}>
+              <Plate item={plate} theme={theme.id} onEnlarge={enlarge} />
+            </PlateFrame>
           ))}
         </article>
       ))}

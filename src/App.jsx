@@ -516,6 +516,10 @@ function UrbanBalance() {
         <p className="urban-balance-intro">
           Based on my <strong>Tongli research</strong>, I designed <strong>Urban Balance</strong>, a foldable modular street installation that separates pedestrian and e-bike flows while providing seating and parking spaces. Invited by the local government, I presented my research and proposal.
         </p>
+        <div className="urban-balance-addendum">
+          <p>When closed, the installation takes the form of a single vertical panel. When unfolded, it provides either parking space for e-bikes or seating for pedestrians, effectively separating the two groups on opposite sides of the structure.</p>
+          <p>The project is titled Urban Balance, reflecting not only its form but also the equal rights of pedestrians and vehicles to street space.</p>
+        </div>
       </header>
 
       <section className="urban-balance-media-section urban-balance-photography">
