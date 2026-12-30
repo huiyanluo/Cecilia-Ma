@@ -702,7 +702,12 @@ function App() {
         ) : (
           <>
             <section className="home-about" aria-label="About Cecilia Ma">
-              <AboutIntro />
+              <div className="home-about-text">
+                <AboutIntro />
+              </div>
+              <figure className="about-portrait">
+                <img src={aboutPortrait} alt="Cecilia Ma" />
+              </figure>
             </section>
             <HomeCarousel onOpenProject={(work) => { pendingAnchor.current = work || null }} />
           </>
