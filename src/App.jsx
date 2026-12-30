@@ -132,24 +132,59 @@ const categories = {
   about: 'About',
 }
 
+// 每个栏目内的项目顺序与顶部导航下拉保持一致，左右切换直接跳到相邻项目。
+const navGroups = [
+  architectureThemes.map(({ id, name }) => [id, name]),
+  [['yuanpei-research', 'Yuanpei Project'], ['tongli-research', 'Tongli Research'], ['hip-hop-city', 'Hip-Hop & City']],
+  [['trendsetters', categories.trendsetters], ['ihosa-psa', categories['ihosa-psa']], ['school-musical', categories['school-musical']]],
+  [['interest-geography', 'Geographical observations'], ['interest-dance', 'Dance'], ['interest-music', 'Music']],
+]
+
+function ProjectSwitcher({ items, index }) {
+  const total = items.length
+  const prev = (index - 1 + total) % total
+  const next = (index + 1) % total
+  return (
+    <div className="project-switcher" aria-label="Switch project">
+      <a className="project-switch project-switch--prev" href={`#${items[prev][0]}`}
+        aria-label={`Previous project: ${items[prev][1]}`}>
+        <svg viewBox="0 0 24 48" aria-hidden="true"><path d="M17 6 6 24 17 42" /></svg>
+        <span>{String(prev + 1).padStart(2, '0')}</span>
+      </a>
+      <a className="project-switch project-switch--next" href={`#${items[next][0]}`}
+        aria-label={`Next project: ${items[next][1]}`}>
+        <svg viewBox="0 0 24 48" aria-hidden="true"><path d="M7 6 18 24 7 42" /></svg>
+        <span>{String(next + 1).padStart(2, '0')}</span>
+      </a>
+    </div>
+  )
+}
+
+function AboutIntro() {
+  return (
+    <>
+      <p className="about-greeting">Hi, I'm Cecilia Ma.</p>
+
+      <p>
+        Having grown up in Suzhou, spent time in America, and traveled to different parts of the world, I've gradually realized how much there is to explore within cities and how many ways there are to explore them.
+      </p>
+
+      <p>
+        Sometimes, I discover small joys: a couple of street cleaners sharing a hot meal brought by their children under a streetlight, or a pet station bringing unfamiliar dogs together. Other times, I notice things that make my heart sink: young women like me who feel unease as I walked home from dance practice at 10 p.m. in Boston, or an elderly woman in Korea standing beside a board from morning to night, urging people to stop eating cats and dogs.
+      </p>
+
+      <p>
+        I feel lucky to have these eyes, which allow me to appreciate the beauty of the world while hearing voices I might otherwise have overlooked. I feel like I will always love cities and the people in them. They remind me that our world is actually alive, with heartbeat.
+      </p>
+    </>
+  )
+}
+
 function AboutPage() {
   return (
     <section className="about-page">
       <div className="about-content">
-        <h2>Hi, I'm Cecilia Ma.</h2>
-
-        <p>
-          Having grown up in Suzhou, spent time in America, and traveled to different parts of the world, I've gradually realized how much there is to explore within cities and how many ways there are to explore them.
-        </p>
-
-        <p>
-          Sometimes, I discover small joys: a couple of street cleaners sharing a hot meal brought by their children under a streetlight, or a pet station bringing unfamiliar dogs together. Other times, I notice things that make my heart sink: young women like me who feel unease as I walked home from dance practice at 10 p.m. in Boston, or an elderly woman in Korea standing beside a board from morning to night, urging people to stop eating cats and dogs.
-        </p>
-
-        <p>
-          I feel lucky to have these eyes, which allow me to appreciate the beauty of the world while hearing voices I might otherwise have overlooked. I feel like I will always love cities and the people in them. They remind me that our world is actually alive, with heartbeat.
-        </p>
-
+        <AboutIntro />
         <a className="about-email" href="mailto:cecilia.jy.ma@outlook.com">
           cecilia.jy.ma@outlook.com ↗
         </a>
@@ -534,6 +569,8 @@ function App() {
   const pendingAnchor = useRef(null)
   const category = Object.hasOwn(categories, page) ? categories[page] : null
   const theme = spatialThemes.find(({ id }) => id === page)
+  const activeGroup = navGroups.find((group) => group.some(([id]) => id === page))
+  const activeIndex = activeGroup ? activeGroup.findIndex(([id]) => id === page) : -1
   const isSpatial = Boolean(theme) || page === '05-urban-balance'
   const isEditorial = page === 'trendsetters' || page === 'ihosa-psa' || page === 'school-musical'
   const rootClass = [
@@ -610,73 +647,25 @@ function App() {
         </h1>
 
         <nav aria-label="Portfolio">
-          <details className="spatial-nav" onToggle={closeOtherMenus}>
-            <summary>Architecture Portfolio</summary>
-            <div className="spatial-menu">
-              {architectureThemes.map(({ id, name }) => (
-                <a
-                  key={id}
-                  href={`#${id}`}
-                  aria-current={theme?.id === id ? 'page' : undefined}
-                  onClick={(event) => { event.currentTarget.closest('details').open = false }}
-                >
-                  {name}
-                </a>
-              ))}
-            </div>
-          </details>
-
-          <details className="spatial-nav" onToggle={closeOtherMenus}>
-            <summary>Research</summary>
-            <div className="spatial-menu">
-              {[
-                ['yuanpei-research', 'Yuanpei Project'],
-                ['tongli-research', 'Tongli Research'],
-                ['hip-hop-city', 'Hip-Hop & City'],
-              ].map(([id, label]) => (
-                <a
-                  key={id}
-                  href={`#${id}`}
-                  aria-current={page === id ? 'page' : undefined}
-                  onClick={(event) => { event.currentTarget.closest('details').open = false }}
-                >
-                  {label}
-                </a>
-              ))}
-            </div>
-          </details>
-
-          <details className="spatial-nav" onToggle={closeOtherMenus}>
-            <summary>Fashion &amp; Media</summary>
-            <div className="spatial-menu">
-              {['trendsetters', 'ihosa-psa', 'school-musical'].map((id) => (
-                <a
-                  key={id}
-                  href={`#${id}`}
-                  aria-current={page === id ? 'page' : undefined}
-                  onClick={(event) => { event.currentTarget.closest('details').open = false }}
-                >
-                  {categories[id]}
-                </a>
-              ))}
-            </div>
-          </details>
-
-          <details className="spatial-nav" onToggle={closeOtherMenus}>
-            <summary aria-current={page.startsWith('interest-') ? 'page' : undefined}>Other Interests</summary>
-            <div className="spatial-menu">
-              {[
-                ['interest-geography', 'Geographical observations'],
-                ['interest-dance', 'Dance'],
-                ['interest-music', 'Music'],
-              ].map(([id, label]) => (
-                <a key={id} href={`#${id}`} aria-current={page === id ? 'page' : undefined}
-                  onClick={(event) => { event.currentTarget.closest('details').open = false }}>
-                  {label}
-                </a>
-              ))}
-            </div>
-          </details>
+          {navGroups.map((items, groupIndex) => (
+            <details className="spatial-nav" onToggle={closeOtherMenus} key={groupIndex}>
+              <summary aria-current={groupIndex === 3 && page.startsWith('interest-') ? 'page' : undefined}>
+                {['Architecture Portfolio', 'Research', 'Fashion & Media', 'Other Interests'][groupIndex]}
+              </summary>
+              <div className="spatial-menu">
+                {items.map(([id, label]) => (
+                  <a
+                    key={id}
+                    href={`#${id}`}
+                    aria-current={page === id ? 'page' : undefined}
+                    onClick={(event) => { event.currentTarget.closest('details').open = false }}
+                  >
+                    {label}
+                  </a>
+                ))}
+              </div>
+            </details>
+          ))}
           <a href="#about" aria-current={page === 'about' ? 'page' : undefined}>About</a>
         </nav>
       </header>
@@ -711,10 +700,15 @@ function App() {
             <h2>{category}</h2>
           </section>
         ) : (
-          <HomeCarousel onOpenProject={(work) => { pendingAnchor.current = work || null }} />
-
+          <>
+            <section className="home-about" aria-label="About Cecilia Ma">
+              <AboutIntro />
+            </section>
+            <HomeCarousel onOpenProject={(work) => { pendingAnchor.current = work || null }} />
+          </>
         )}
       </main>
+      {activeGroup && <ProjectSwitcher items={activeGroup} index={activeIndex} />}
     </div>
   )
 }
