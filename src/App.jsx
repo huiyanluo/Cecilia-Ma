@@ -553,8 +553,11 @@ function UrbanBalance() {
         </div>
       </section>
 
-      {/* Reserved slot for the unfinished physical model — add its images here when ready */}
       <section className="urban-balance-media-section urban-balance-model-section" aria-label="Model space reserved">
+        <p className="urban-balance-slime-intro">
+          While observing food delivery riders, I noticed how their routes spread across the city, resembling the branching networks of slime mold. Inspired by this similarity, I used slime mold to simulate their delivery routes through urban streets.
+        </p>
+        {/* Reserved slot for the unfinished physical model — add its images here when ready */}
         <div className="urban-balance-model-slot" />
       </section>
 

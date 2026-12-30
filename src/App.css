@@ -900,6 +900,14 @@
   margin-inline: auto;
 }
 
+.urban-balance-slime-intro {
+  max-width: 760px;
+  margin: 0 0 1.75rem;
+  color: var(--lead-color);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
 .urban-balance-model-slot {
   min-height: clamp(14rem, 26vw, 22rem);
   border: 1px dashed #d6d4ce;
