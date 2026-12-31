@@ -613,9 +613,6 @@
   max-width: none;
   margin-inline: auto;
 }
-.spatial-group--spread-analysis > .spatial-grid > .spatial-figure:last-child .spatial-image button:not(.spatial-crop) img {
-  max-height: min(66svh, 36rem);
-}
 
 /* Two Faces of the City — white model in the small left corner, bottom-aligned */
 .spatial-group--faces-comparison {
@@ -648,24 +645,40 @@
   max-height: min(50svh, 26rem);
 }
 
-/* From Bark to Space — Detail Views beside Final Model */
+/* From Bark to Space — align all three plates edge-to-edge */
+#from-bark-to-space > .spatial-group--bark-process,
+#from-bark-to-space > .spatial-group--study,
+#from-bark-to-space > .spatial-group--detail-final {
+  width: min(100%, 64rem);
+  max-width: none;
+  margin-inline: auto;
+}
+#from-bark-to-space > .spatial-group--study .spatial-image button:not(.spatial-crop) img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+
+/* From Bark to Space — three equal-sized detail/final images with captions below */
 .spatial-group--detail-final {
   width: min(100%, 66rem);
   max-width: none;
   margin-inline: auto;
 }
 .spatial-group--detail-final > .spatial-grid {
-  align-items: center;
-  gap: clamp(0.75rem, 2vw, 1.5rem);
+  align-items: start;
+  gap: clamp(0.5rem, 1.5vw, 1.25rem);
 }
-.spatial-group--detail-final .spatial-figure:last-child .spatial-image button:not(.spatial-crop) img {
-  max-height: min(60svh, 32rem);
+.spatial-group--detail-final .spatial-image button:not(.spatial-crop) {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
 }
-.spatial-group--detail-final .spatial-group > .spatial-grid {
-  gap: 0.5rem;
-}
-.spatial-group--detail-final .spatial-group .spatial-image button:not(.spatial-crop) img {
-  max-height: min(13svh, 7rem);
+.spatial-group--detail-final .spatial-image button:not(.spatial-crop) img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
 }
 
 /* Stacking Jiangnan — align Traditional Element Extraction, Overall Model and Final Model */
@@ -678,7 +691,9 @@
 }
 #stacking-jiangnan > .spatial-group--process .spatial-image button:not(.spatial-crop) img,
 #stacking-jiangnan > .spatial-group--hero .spatial-image button:not(.spatial-crop) img {
-  max-height: min(62svh, 34rem);
+  width: 100%;
+  height: auto;
+  max-height: none;
 }
 
 /* Interlock — enlarged main image plus three small images in one horizontal row */
@@ -688,7 +703,9 @@
   margin-inline: auto;
 }
 .spatial-group--interlock-main .spatial-image button:not(.spatial-crop) img {
-  max-height: min(72svh, 40rem);
+  width: 100%;
+  height: auto;
+  max-height: none;
 }
 .spatial-group--interlock-trio {
   width: min(100%, 64rem);
@@ -698,9 +715,60 @@
 .spatial-group--interlock-trio .spatial-grid {
   gap: clamp(0.5rem, 1.5vw, 1.25rem);
 }
-
-/* River — align top spread with the analysis spread below */
-#divergence-and-dispersal > .spatial-group--spread {
+.spatial-group--interlock-pair {
   width: min(100%, 64rem);
 }
+
+/* River — align top spread, analysis spread and obstacles plate edge-to-edge */
+#divergence-dispersal > .spatial-group--spread,
+#divergence-dispersal > .spatial-group--spread-analysis,
+#divergence-dispersal > .spatial-group--obstacles {
+  width: min(100%, 64rem);
+  max-width: none;
+  margin-inline: auto;
+}
+#divergence-dispersal > .spatial-group--spread .spatial-image button:not(.spatial-crop) img,
+#divergence-dispersal > .spatial-group--spread-analysis .spatial-image button:not(.spatial-crop) img,
+#divergence-dispersal .spatial-group--river-flat .spatial-image button:not(.spatial-crop) img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+
+/* Edge-to-edge alignment across stacked plates within each work */
+#spatial-echoes > .spatial-group--study,
+#spatial-echoes > .spatial-group--hero {
+  width: min(100%, 48rem);
+  max-width: none;
+  margin-inline: auto;
+}
+#spatial-echoes > .spatial-group--study .spatial-image button:not(.spatial-crop) img,
+#spatial-echoes > .spatial-group--hero .spatial-image button:not(.spatial-crop) img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+#two-faces-of-the-city > .spatial-group--hero {
+  width: min(100%, 64rem);
+  max-width: none;
+  margin-inline: auto;
+}
+#two-faces-of-the-city > .spatial-group--hero .spatial-image button:not(.spatial-crop) img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+#brick-tile-joint > .spatial-group--spread,
+#brick-tile-joint > .spatial-group--model-spread {
+  width: min(100%, 58rem);
+  max-width: none;
+  margin-inline: auto;
+}
+#brick-tile-joint > .spatial-group--spread .spatial-image button:not(.spatial-crop) img,
+#brick-tile-joint > .spatial-group--model-spread .spatial-image button:not(.spatial-crop) img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+
 
