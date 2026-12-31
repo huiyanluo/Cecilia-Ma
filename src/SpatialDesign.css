@@ -152,7 +152,8 @@
 }
 
 .spatial-group--compact {
-  max-width: 52rem;
+  width: min(100%, 58rem);
+  max-width: none;
   margin-inline: auto;
 }
 
@@ -614,5 +615,92 @@
 }
 .spatial-group--spread-analysis > .spatial-grid > .spatial-figure:last-child .spatial-image button:not(.spatial-crop) img {
   max-height: min(66svh, 36rem);
+}
+
+/* Two Faces of the City — white model in the small left corner, bottom-aligned */
+.spatial-group--faces-comparison {
+  width: min(100%, 64rem);
+  max-width: none;
+  margin-inline: auto;
+}
+.spatial-group--faces-comparison > .spatial-grid {
+  align-items: end;
+  gap: clamp(0.4rem, 1vw, 1rem);
+}
+.spatial-group--faces-comparison .spatial-figure:first-child .spatial-image button:not(.spatial-crop) img {
+  max-height: min(30svh, 12rem);
+}
+
+/* From Bark to Space — two bark studies moved left of Process Model, bottom-aligned */
+.spatial-group--bark-process {
+  width: min(100%, 62rem);
+  max-width: none;
+  margin-inline: auto;
+}
+.spatial-group--bark-process > .spatial-grid {
+  align-items: end;
+  gap: clamp(0.4rem, 1vw, 1rem);
+}
+.spatial-group--bark-process .spatial-figure:not(:last-child) .spatial-image button:not(.spatial-crop) img {
+  max-height: min(40svh, 20rem);
+}
+.spatial-group--bark-process .spatial-figure:last-child .spatial-image button:not(.spatial-crop) img {
+  max-height: min(50svh, 26rem);
+}
+
+/* From Bark to Space — Detail Views beside Final Model */
+.spatial-group--detail-final {
+  width: min(100%, 66rem);
+  max-width: none;
+  margin-inline: auto;
+}
+.spatial-group--detail-final > .spatial-grid {
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+.spatial-group--detail-final .spatial-figure:last-child .spatial-image button:not(.spatial-crop) img {
+  max-height: min(60svh, 32rem);
+}
+.spatial-group--detail-final .spatial-group > .spatial-grid {
+  gap: 0.5rem;
+}
+.spatial-group--detail-final .spatial-group .spatial-image button:not(.spatial-crop) img {
+  max-height: min(13svh, 7rem);
+}
+
+/* Stacking Jiangnan — align Traditional Element Extraction, Overall Model and Final Model */
+#stacking-jiangnan > .spatial-group--comparison,
+#stacking-jiangnan > .spatial-group--process,
+#stacking-jiangnan > .spatial-group--hero {
+  width: min(100%, 52rem);
+  max-width: none;
+  margin-inline: auto;
+}
+#stacking-jiangnan > .spatial-group--process .spatial-image button:not(.spatial-crop) img,
+#stacking-jiangnan > .spatial-group--hero .spatial-image button:not(.spatial-crop) img {
+  max-height: min(62svh, 34rem);
+}
+
+/* Interlock — enlarged main image plus three small images in one horizontal row */
+.spatial-group--interlock-main {
+  width: min(100%, 64rem);
+  max-width: none;
+  margin-inline: auto;
+}
+.spatial-group--interlock-main .spatial-image button:not(.spatial-crop) img {
+  max-height: min(72svh, 40rem);
+}
+.spatial-group--interlock-trio {
+  width: min(100%, 64rem);
+  max-width: none;
+  margin-inline: auto;
+}
+.spatial-group--interlock-trio .spatial-grid {
+  gap: clamp(0.5rem, 1.5vw, 1.25rem);
+}
+
+/* River — align top spread with the analysis spread below */
+#divergence-and-dispersal > .spatial-group--spread {
+  width: min(100%, 64rem);
 }
 
