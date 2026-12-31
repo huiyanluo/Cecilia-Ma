@@ -114,7 +114,7 @@ export const spatialThemes = [
   },
   {
     id: '03-jiangnan-brick-and-tile',
-    name: 'Brick, Tile, Joint',
+    name: 'Reassembling Jiangnan',
     works: [
       {
         title: 'Stacking Jiangnan',

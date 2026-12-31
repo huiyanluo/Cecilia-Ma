@@ -58,12 +58,6 @@ const youtubeIds = {
   rap: '1vLWS6Jf9Sk',           // 08 Music - Rap (Shorts)
   urbanBalance: '41DO2l9_wKg',  // 09 Urban Balance Arduino Prototype
 }
-const optionalReports = import.meta.glob(
-  '../assets/fashion-and-media/trendsetters/documents/*.pdf',
-  { eager: true, query: '?url', import: 'default' },
-)
-const trendReport = optionalReports['../assets/fashion-and-media/trendsetters/documents/TRENDSETTERS 25-26上学期学期末总结(1).pdf']
-
 const architectureThemes = [...spatialThemes, { id: '05-urban-balance', name: 'Urban Balance' }]
 
 const homeProjects = [
@@ -709,7 +703,7 @@ function App() {
           {navGroups.map((items, groupIndex) => (
             <details className="spatial-nav" onToggle={closeOtherMenus} key={groupIndex}>
               <summary aria-current={groupIndex === 3 && page.startsWith('interest-') ? 'page' : undefined}>
-                {['Architecture Portfolio', 'Research', 'Fashion & Media', 'Other Interests'][groupIndex]}
+                {['Spatial Design', 'Research', 'Fashion & Media', 'Other Interests'][groupIndex]}
               </summary>
               <div className="spatial-menu">
                 {items.map(([id, label]) => (
@@ -741,7 +735,7 @@ function App() {
         ) : page === 'tongli-research' ? (
           <TongliResearch />
         ) : page === 'trendsetters' ? (
-          <MediaEditorial photos={trendPhotos} report={trendReport} />
+          <MediaEditorial photos={trendPhotos} />
         ) : page === 'ihosa-psa' ? (
           <MediaEditorial key="hosa" youtubeId={youtubeIds.psa} poster={hosaCover} />
         ) : page === 'school-musical' ? (

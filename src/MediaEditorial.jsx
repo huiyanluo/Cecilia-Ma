@@ -11,7 +11,7 @@ const captions = {
   materials: 'Materials at the worktable', assembly: 'Arranging the display', finished: 'Finished accessory studies', booth: 'The January 8 booth',
 }
 
-export default function MediaEditorial({ photos, report, youtubeId, poster, musical }) {
+export default function MediaEditorial({ photos, youtubeId, poster, musical }) {
   const [playing, setPlaying] = useState(false)
   const [selected, setSelected] = useState(null)
   const dialog = useRef(null)
@@ -51,14 +51,13 @@ export default function MediaEditorial({ photos, report, youtubeId, poster, musi
           <h2>School Musical: Come Alive</h2>
           <p><strong>Script Editor &amp; Lead Performer</strong></p>
           <p>For our school musical film, we recorded our own version of “Come Alive” from <em>The Greatest Showman</em>. I helped edit the script and played a lead role.</p>
-          <p>The film was released on our school’s official WeChat Channels account.</p>
         </div>
       ) : <div>
         <h2>Small Habits, Big Impact</h2>
         <p><strong>iHOSA PSA · Lead Scriptwriter and Video Editor</strong></p>
         <p>Inspired by my meditation practice, I led scriptwriting and editing for our 30-second PSA on adolescent brain health. We used mindfulness and cognitive reframing to make the topic approachable in a short film.</p>
         <p><strong>National Bronze · Global Round Qualifier</strong></p>
-        <p>We presented the film in Changsha, placed 13th nationally and advanced to the global round. The PSA received about 10,000 online views.</p>
+        <p>We presented the film in Changsha, placed 11th nationally and advanced to the global round. The PSA received about 60,000 online views.</p>
       </div>}
     </section>
   )
@@ -82,10 +81,7 @@ export default function MediaEditorial({ photos, report, youtubeId, poster, musi
         {picture(photos.find((src) => src.includes('_484_80')), 'Collage of fashion designs by Trendsetters members')}
       </section>
       <section className="editorial-spread">
-        <div><h3>At the Booth</h3><p>The booth brought our display board, garments and handmade accessories together in one place. The term report documents this part of the club’s work in more detail.</p>
-          {report ? <a href={report} target="_blank" rel="noreferrer">Read the term report ↗</a>
-            : <span className="editorial-pending">Term report pending</span>}
-        </div>
+        <div><h3>At the Booth</h3><p>The booth brought our display board, garments and handmade accessories together in one place.</p></div>
         <div className="editorial-plates editorial-booth"><div className="editorial-booth-stack">{picture(image('finished'), captions.finished)}{picture(image('booth'), 'Club booth display')}</div>
           {picture(photos.find((src) => src.includes('_473_80')), 'Additional work from the club archive')}
         </div>
