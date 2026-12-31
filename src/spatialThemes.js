@@ -177,7 +177,7 @@ export const spatialThemes = [
         dark: true,
         description: 'In the early stages of this project, I analyzed how rivers diverge and disperse, as well as how water flows are reflected when encountering obstacles. I created a dot diagram of a river delta to illustrate branching patterns and examined differences in flow velocity and elevation between the upper, middle, and lower reaches of a river.',
         plates: [
-          { layout: 'spread', ...row('0.85fr 1.15fr', photo('一张实拍delta', 'Inspiration: Colorado River Delta'),
+          { layout: 'spread', ...row('1fr 0.85fr', photo('一张实拍delta', 'Inspiration: Colorado River Delta'),
               { label: 'Dot Diagram: River Branching', ...row('repeat(3, 1fr)', '1', '2', '3', '4', '5', '6', '7', '8', '9') },
           ) },
           { layout: 'spread-analysis', ...row('0.65fr 1.35fr',

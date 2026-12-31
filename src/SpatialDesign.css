@@ -645,20 +645,6 @@
   max-height: min(50svh, 26rem);
 }
 
-/* From Bark to Space — align all three plates edge-to-edge */
-#from-bark-to-space > .spatial-group--bark-process,
-#from-bark-to-space > .spatial-group--study,
-#from-bark-to-space > .spatial-group--detail-final {
-  width: min(100%, 64rem);
-  max-width: none;
-  margin-inline: auto;
-}
-#from-bark-to-space > .spatial-group--study .spatial-image button:not(.spatial-crop) img {
-  width: 100%;
-  height: auto;
-  max-height: none;
-}
-
 /* From Bark to Space — three equal-sized detail/final images with captions below */
 .spatial-group--detail-final {
   width: min(100%, 66rem);
@@ -727,12 +713,13 @@
   max-width: none;
   margin-inline: auto;
 }
-#divergence-dispersal > .spatial-group--spread .spatial-image button:not(.spatial-crop) img,
-#divergence-dispersal > .spatial-group--spread-analysis .spatial-image button:not(.spatial-crop) img,
-#divergence-dispersal .spatial-group--river-flat .spatial-image button:not(.spatial-crop) img {
+#divergence-dispersal > .spatial-group--spread .spatial-image button:not(.spatial-crop) img {
   width: 100%;
   height: auto;
   max-height: none;
+}
+.spatial-group--spread-analysis > .spatial-grid > .spatial-figure:last-child .spatial-image button:not(.spatial-crop) img {
+  max-height: min(66svh, 36rem);
 }
 
 /* Edge-to-edge alignment across stacked plates within each work */
@@ -769,6 +756,18 @@
   width: 100%;
   height: auto;
   max-height: none;
+}
+#brick-tile-joint > .spatial-views--drawing-views {
+  width: min(100%, 58rem);
+  max-width: none;
+  padding-inline: 0;
+}
+#brick-tile-joint > .spatial-views--drawing-views .spatial-view-images {
+  justify-items: start;
+}
+#brick-tile-joint > .spatial-views--drawing-views .spatial-view-images .spatial-crop {
+  width: min(100%, 28rem);
+  margin-inline: 0;
 }
 
 
