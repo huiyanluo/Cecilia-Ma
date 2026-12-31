@@ -30,7 +30,6 @@ import hosaCover from '../assets/fashion-and-media/hosa-psa/images/微信图片_
 import neonPoster from '../assets/other-interests/dance/images/NEON-poster.jpg'
 import getAGuitarPoster from '../assets/other-interests/dance/images/Get-a-guitar-poster.jpg'
 import getAGuitarSoloPoster from '../assets/other-interests/dance/images/Get-a-guitar-SOLO-poster.jpg'
-import duhPoster from '../assets/other-interests/dance/images/DUH-poster.jpg'
 import polonaisePoster from '../assets/other-interests/music/images/Polonaise-poster.jpg'
 import wokeUpPoster from '../assets/other-interests/music/images/Woke-Up-poster.jpg'
 import fieldTripSuzhou from '../assets/other-interests/geographical-explorations/images/field-trip-suzhou.jpg'
@@ -50,7 +49,6 @@ import './App.css'
 const youtubeIds = {
   musical: 'kAXIljgM2MI',       // 01 Come Alive
   psa: '4oWSjBzKfeo',           // 02 iHOSA PSA
-  duh: 'aQPc0Zbmn2c',           // 03 Dance - DUH (Shorts)
   guitarSolo: 'iOxDkOtOu8Q',    // 04 Dance - Get a Guitar (SOLO) (Shorts)
   guitar: 'KcVoPjPJ85c',        // 05 Dance - Get a Guitar
   neon: '3Q5IX-vl0pQ',          // 06 Dance - NEON A2O lite
@@ -301,7 +299,6 @@ function DancePage() {
           <InterestVideo title="NEON — A2O LITE" youtubeId={youtubeIds.neon} poster={neonPoster} />
           <InterestVideo title="Get a Guitar — RIIZE" youtubeId={youtubeIds.guitar} poster={getAGuitarPoster} />
           <InterestVideo title="Get a Guitar — Solo" youtubeId={youtubeIds.guitarSolo} poster={getAGuitarSoloPoster} portrait />
-          <InterestVideo title="DUH — P1Harmony" youtubeId={youtubeIds.duh} poster={duhPoster} portrait />
         </div>
       </section>
     </article>
