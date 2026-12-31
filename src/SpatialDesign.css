@@ -726,9 +726,16 @@
   order: 2;
   margin: 0.25rem 0 0;
 }
+.spatial-group--spread-analysis > .spatial-grid > .spatial-figure:last-child {
+  justify-self: end;
+}
+.spatial-group--spread-analysis > .spatial-grid > .spatial-figure:last-child .spatial-image button:not(.spatial-crop) {
+  width: auto;
+}
 .spatial-group--spread-analysis > .spatial-grid > .spatial-figure:last-child .spatial-image button:not(.spatial-crop) img {
+  width: auto;
+  max-width: 100%;
   max-height: min(66svh, 36rem);
-  object-position: right center;
 }
 
 /* Edge-to-edge alignment across stacked plates within each work */
