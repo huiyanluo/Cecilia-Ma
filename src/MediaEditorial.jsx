@@ -49,8 +49,9 @@ export default function MediaEditorial({ photos, youtubeId, poster, musical }) {
       {musical ? (
         <div>
           <h2>School Musical: Come Alive</h2>
-          <p><strong>Script Editor &amp; Lead Performer</strong></p>
-          <p>For our school musical film, we recorded our own version of “Come Alive” from <em>The Greatest Showman</em>. I helped edit the script and played a lead role.</p>
+          <p><strong>Script Editor &amp; Performer</strong></p>
+          <p>For our school musical film, we recorded our own version of “Come Alive” from <em>The Greatest Showman</em>. I helped edit the script and played a role.</p>
+          <p>The film was released on our school’s official WeChat Channels account.</p>
         </div>
       ) : <div>
         <h2>Small Habits, Big Impact</h2>
