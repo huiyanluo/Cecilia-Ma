@@ -718,6 +718,14 @@
   height: auto;
   max-height: none;
 }
+#divergence-dispersal > .spatial-group--spread > .spatial-grid > .spatial-group:last-child {
+  display: flex;
+  flex-direction: column;
+}
+#divergence-dispersal > .spatial-group--spread > .spatial-grid > .spatial-group:last-child > .spatial-label {
+  order: 2;
+  margin: 0.25rem 0 0;
+}
 .spatial-group--spread-analysis > .spatial-grid > .spatial-figure:last-child .spatial-image button:not(.spatial-crop) img {
   max-height: min(66svh, 36rem);
 }
