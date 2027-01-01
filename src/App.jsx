@@ -637,19 +637,12 @@ function UrbanBalance() {
           })}
         </div>
         <div className="slime-mold-gallery slime-mold-gallery--model">
-          {[
-            ['model-1', 'Wireframe construction'],
-            ['model-5', 'Physical model components and assembly'],
-            ['model-6', 'Assembled block structure'],
-            ['model-2', 'Final model with slime mold network — view I'],
-            ['model-3', 'Final model with slime mold network — view II'],
-            ['model-4', 'Final model with slime mold network — view III'],
-          ].map(([file, label]) => {
-            const item = { src: slimeImage(file), label }
+          {['model-5', 'model-6', 'model-1', 'model-2', 'model-3', 'model-4'].map((file) => {
+            const item = { src: slimeImage(file), label: '' }
             return (
               <figure className="tongli-figure" key={item.src}>
-                <button type="button" onClick={() => enlarge(item)} aria-label={'Enlarge ' + label}>
-                  <img src={item.src} alt={label} loading="lazy" />
+                <button type="button" onClick={() => enlarge(item)} aria-label="Enlarge Slime Mold Riders image">
+                  <img src={item.src} alt="" loading="lazy" />
                 </button>
               </figure>
             )
@@ -710,7 +703,7 @@ function UrbanBalance() {
       </section>
       <dialog className="spatial-dialog" ref={dialog} aria-label="Enlarged Urban Balance image" onClose={() => setZoomed(null)}>
         <form method="dialog"><button>Close ×</button></form>
-        {zoomed && <figure><img src={zoomed.src} alt={zoomed.label} /><figcaption>{zoomed.label}</figcaption></figure>}
+        {zoomed && <figure><img src={zoomed.src} alt={zoomed.label} />{zoomed.label && <figcaption>{zoomed.label}</figcaption>}</figure>}
       </dialog>
     </article>
   )
