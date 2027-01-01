@@ -638,14 +638,14 @@ function UrbanBalance() {
         </div>
         <div className="slime-mold-gallery slime-mold-gallery--model">
           {[
-            'Wireframe construction',
-            'Slime mold network simulation',
-            'Network growth study',
-            'Final simulated network',
-            'Unfolded physical model',
-            'Closed physical model',
-          ].map((label, index) => {
-            const item = { src: slimeImage('model-' + (index + 1)), label }
+            ['model-1', 'Wireframe construction'],
+            ['model-5', 'Physical model components and assembly'],
+            ['model-6', 'Assembled block structure'],
+            ['model-2', 'Final model with slime mold network — view I'],
+            ['model-3', 'Final model with slime mold network — view II'],
+            ['model-4', 'Final model with slime mold network — view III'],
+          ].map(([file, label]) => {
+            const item = { src: slimeImage(file), label }
             return (
               <figure className="tongli-figure" key={item.src}>
                 <button type="button" onClick={() => enlarge(item)} aria-label={'Enlarge ' + label}>
