@@ -4,6 +4,8 @@ import './MediaEditorial.css'
 
 const images = import.meta.glob('../assets/fashion-and-media/trendsetters/editorial/*.jpg', { eager: true, query: '?url', import: 'default' })
 const image = (name) => images['../assets/fashion-and-media/trendsetters/editorial/' + name + '.jpg']
+import studyTrip1 from '../assets/fashion-and-media/trendsetters/images/study-trip-1.jpg'
+import studyTrip2 from '../assets/fashion-and-media/trendsetters/images/study-trip-2.jpg'
 
 
 
@@ -85,6 +87,13 @@ export default function MediaEditorial({ photos, youtubeId, poster, musical }) {
         <div><h3>At the Booth</h3><p>The booth brought our display board, garments and handmade accessories together in one place.</p></div>
         <div className="editorial-plates editorial-booth"><div className="editorial-booth-stack">{picture(image('finished'), captions.finished)}{picture(image('booth'), 'Club booth display')}</div>
           {picture(photos.find((src) => src.includes('_473_80')), 'Additional work from the club archive')}
+        </div>
+      </section>
+      <section className="editorial-spread editorial-study-trip">
+        <div><h3>Study Trip</h3><p>Shanghai Fashion Week</p></div>
+        <div className="editorial-plates editorial-study-trip-plates">
+          {picture(studyTrip1, 'Shanghai Fashion Week')}
+          {picture(studyTrip2, 'Trendsetters study trip at Shanghai Fashion Week')}
         </div>
       </section>
       <dialog className="spatial-dialog" ref={dialog} aria-label="Enlarged Trendsetters image" onClose={() => setSelected(null)}>

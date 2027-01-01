@@ -1115,3 +1115,63 @@
 
   .project-switch svg { width: .75rem; height: 1.1rem; }
 }
+
+.urban-balance-status {
+  margin-top: 1.25rem !important;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: #77766f;
+}
+
+.interests-music-media {
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.interests-certificate {
+  margin: 1.5rem 0 0;
+}
+
+.interests-certificate button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.interests-certificate img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.slime-mold-copy {
+  max-width: 760px;
+  margin: 0 0 1.75rem;
+  color: var(--lead-color);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.slime-mold-gallery {
+  display: grid;
+  align-items: start;
+  gap: clamp(0.6rem, 1.5vw, 1rem);
+  margin-top: 1.5rem;
+}
+
+.slime-mold-gallery--grasshopper { max-width: 64rem; margin-inline: auto; }
+.slime-mold-gallery--grasshopper img { max-height: 22rem; object-fit: contain; }
+.slime-mold-gallery--analysis { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 64rem; margin-inline: auto; }
+.slime-mold-gallery--model { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 54rem; margin-inline: auto; }
+.slime-mold-gallery .tongli-figure img { width: 100%; height: auto; }
+
+@media (max-width: 900px) {
+  .slime-mold-gallery--analysis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .slime-mold-gallery--model { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .slime-mold-gallery--analysis,
+  .slime-mold-gallery--model { grid-template-columns: 1fr; }
+}

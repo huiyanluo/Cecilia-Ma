@@ -1,4 +1,5 @@
 import paperDocument from '../assets/research/yuanpei/full-paper.docx?url'
+import acceptanceNotification from '../assets/research/yuanpei/acceptance-notification.pdf?url'
 
 const paperPdf = Object.values(import.meta.glob('../assets/research/yuanpei/full-paper.pdf', { eager: true, query: '?url', import: 'default' }))[0]
 
@@ -45,6 +46,20 @@ const chapters = [
 export default function ScentWalk() {
   return (
     <article className="scent-study" id="research">
+      <section className="study-publication" aria-label="Publication details">
+        <div>
+          <h3>Publication Details</h3>
+          <dl className="study-publication-list">
+            <div><dt>Paper Title</dt><dd>Can Olfactory-Driven Spatial Design Resist Photogenic Architecture? A Multi-Sensory Aromatherapy Store Proposal</dd></div>
+            <div><dt>Journal</dt><dd>Advances in Humanities</dd></div>
+            <div><dt>DOI</dt><dd><a href="https://doi.org/10.54254/2753-7080/2026.40499" target="_blank" rel="noreferrer">10.54254/2753-7080/2026.40499</a></dd></div>
+          </dl>
+        </div>
+        <a className="study-paper-link" href={acceptanceNotification} target="_blank" rel="noreferrer">
+          <span>Notification of Acceptance · PDF</span>
+          <strong>View acceptance letter ↗</strong>
+        </a>
+      </section>
       <header className="study-heading"><div>
         <p className="study-kicker">Research / Yuanpei Project</p>
         <h2>Non-photogenic Architecture Through Multi-sensory Experience</h2>

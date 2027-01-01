@@ -14,12 +14,25 @@ export function YouTubeFrame({ id, title }) {
   )
 }
 
-export default function YouTubePlayer({ id, title, poster, className = '' }) {
+export function VimeoFrame({ id, title }) {
+  return (
+    <iframe
+      className="yt-frame"
+      src={`https://player.vimeo.com/video/${id}?autoplay=1&title=0&byline=0&portrait=0`}
+      title={title}
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowFullScreen
+      referrerPolicy="strict-origin-when-cross-origin"
+    />
+  )
+}
+
+export default function YouTubePlayer({ id, vimeoId, title, poster, className = '' }) {
   const [playing, setPlaying] = useState(false)
 
   return (
     <div className={`yt-player ${className}`.trim()}>
-      {playing ? <YouTubeFrame id={id} title={title} /> : (
+      {playing ? (vimeoId ? <VimeoFrame id={vimeoId} title={title} /> : <YouTubeFrame id={id} title={title} />) : (
         <button
           type="button"
           className="yt-cover"

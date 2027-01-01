@@ -30,7 +30,11 @@ import hosaCover from '../assets/fashion-and-media/hosa-psa/images/微信图片_
 import neonPoster from '../assets/other-interests/dance/images/NEON-poster.jpg'
 import getAGuitarPoster from '../assets/other-interests/dance/images/Get-a-guitar-poster.jpg'
 import getAGuitarSoloPoster from '../assets/other-interests/dance/images/Get-a-guitar-SOLO-poster.jpg'
+import ballet1 from '../assets/other-interests/dance/images/ballet-1.jpg'
+import ballet2 from '../assets/other-interests/dance/images/ballet-2.jpg'
+import balletCertificate from '../assets/other-interests/dance/images/ballet-certificate.jpg'
 import polonaisePoster from '../assets/other-interests/music/images/Polonaise-poster.jpg'
+import pianoCertificate from '../assets/other-interests/music/images/piano-certificate.jpg'
 import wokeUpPoster from '../assets/other-interests/music/images/Woke-Up-poster.jpg'
 import fieldTripSuzhou from '../assets/other-interests/geographical-explorations/images/field-trip-suzhou.jpg'
 import fieldTripWuhanMinerals from '../assets/other-interests/geographical-explorations/images/field-trip-wuhan-minerals.jpg'
@@ -53,10 +57,24 @@ const youtubeIds = {
   guitar: 'KcVoPjPJ85c',        // 05 Dance - Get a Guitar
   neon: '3Q5IX-vl0pQ',          // 06 Dance - NEON A2O lite
   piano: 'kwbRbCkWZNM',         // 07 Music - Polonaise Piano
-  rap: '1vLWS6Jf9Sk',           // 08 Music - Rap (Shorts)
   urbanBalance: '41DO2l9_wKg',  // 09 Urban Balance Arduino Prototype
 }
-const architectureThemes = [...spatialThemes, { id: '05-urban-balance', name: 'Urban Balance' }]
+const vimeoIds = {
+  rap: '1259062231',            // 08 Music - Rap (Vimeo)
+}
+
+const slimeImages = import.meta.glob('../assets/research/urban-balance/images/slime-mold/*.jpg', {
+  eager: true, query: '?url', import: 'default',
+})
+const slimeImage = (name) => slimeImages['../assets/research/urban-balance/images/slime-mold/' + name + '.jpg']
+// 导航与左右切换顺序：Urban Overload → Urban Balance → Reassembling Jiangnan → Woven into Nature → Divergence & Dispersal
+const architectureThemes = [
+  spatialThemes.find(({ id }) => id === '01-over-visualized-city'),
+  { id: '05-urban-balance', name: 'Urban Balance' },
+  spatialThemes.find(({ id }) => id === '03-jiangnan-brick-and-tile'),
+  spatialThemes.find(({ id }) => id === '02-nature-and-spatial-experience'),
+  spatialThemes.find(({ id }) => id === '04-divergence-and-dispersal'),
+]
 
 const homeProjects = [
   { title: "THE CITY'S SECOND SKIN", cover: cityCover, href: '#01-over-visualized-city', work: 'The City’s Second Skin' },
@@ -162,15 +180,19 @@ function AboutIntro() {
       <p className="about-greeting">Hi, I'm Cecilia Ma.</p>
 
       <p>
-        Having grown up in Suzhou, spent time in America, and traveled to different parts of the world, I've gradually realized how much there is to explore within cities and how many ways there are to explore them.
+        I grew up in Suzhou, spent time in the U.S., and have traveled to different parts of the world. Over time, I’ve realized that there’s so much to discover in cities, and so many ways to do it.
       </p>
 
       <p>
-        Sometimes, I discover small joys: a couple of street cleaners sharing a hot meal brought by their children under a streetlight, or a pet station bringing unfamiliar dogs together. Other times, I notice things that make my heart sink: young women like me who feel unease as I walked home from dance practice at 10 p.m. in Boston, or an elderly woman in Korea standing beside a board from morning to night, urging people to stop eating cats and dogs.
+        Often, I discover small joys in cities: two street cleaners under a streetlight sharing hot meals, or dogs meeting for the first time at a neighborhood pet station. But not everyone experiences a city in the same way. Walking home from dance practice at 10 p.m. in Boston, I felt uneasy on streets that might have seemed perfectly ordinary to someone else.
       </p>
 
       <p>
-        I feel lucky to have these eyes, which allow me to appreciate the beauty of the world while hearing voices I might otherwise have overlooked. I feel like I will always love cities and the people in them. They remind me that our world is actually alive, with heartbeat.
+        I feel lucky to see these things and listen to voices I might otherwise have overlooked. Some of my observations make it into drawings, models, and research; others simply stay with me. This archive brings together these explorations, as well as other things I love.
+      </p>
+
+      <p>
+        I feel like I will always love cities and the people in them. They remind me that our world is alive, with a heartbeat.
       </p>
     </>
   )
@@ -198,8 +220,8 @@ function HipHopCity() {
     <article className="hiphop-article">
       <header className="hiphop-hero">
         <p className="hiphop-kicker">RESEARCH / CULTURE &amp; URBAN STUDIES</p>
-        <h1>From the Streets to the City</h1>
-        <p className="hiphop-subtitle">The Evolution of Hip-hop and Urban Change</p>
+        <h1>From the Streets to the City——The Evolution of Hip-hop and Urban Change</h1>
+        <p className="hiphop-subtitle">Individual research paper published in school journal Insights</p>
         <div className="hiphop-meta">
           <span>Hip-hop Culture</span>
           <span>Urban Geography</span>
@@ -271,11 +293,12 @@ function HipHopCity() {
 
 
 
-function InterestVideo({ title, youtubeId, poster, portrait, showCaption = true }) {
+function InterestVideo({ title, youtubeId, vimeoId, poster, portrait, showCaption = true }) {
   return (
     <figure className={`interests-video-item${portrait ? ' interests-video-item--portrait' : ''}`}>
       <YouTubePlayer
         id={youtubeId}
+        vimeoId={vimeoId}
         title={title}
         poster={poster}
         className={`interests-video-player${portrait ? ' interests-video-player--portrait' : ''}`}
@@ -284,6 +307,35 @@ function InterestVideo({ title, youtubeId, poster, portrait, showCaption = true 
     </figure>
   )
 }
+
+function InterestPhotoGallery({ items, className = 'interests-gallery', label = 'Enlarged image' }) {
+  const [zoomed, setZoomed] = useState(null)
+  const dialog = useRef(null)
+  return (
+    <>
+      <div className={className}>
+        {items.map((item) => (
+          <figure className="interests-figure" key={item.src}>
+            <button type="button" onClick={() => { setZoomed(item); dialog.current.showModal() }} aria-label={'Enlarge ' + item.label}>
+              <img src={item.src} alt={item.label} loading="lazy" />
+            </button>
+            <figcaption>{item.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <dialog className="spatial-dialog" ref={dialog} aria-label={label} onClose={() => setZoomed(null)}>
+        <form method="dialog"><button>Close ×</button></form>
+        {zoomed && <figure><img src={zoomed.src} alt={zoomed.label} /><figcaption>{zoomed.label}</figcaption></figure>}
+      </dialog>
+    </>
+  )
+}
+
+const balletPhotos = [
+  { src: ballet1, label: 'Ballet practice at the barre' },
+  { src: ballet2, label: 'Ballet rehearsal with instructor' },
+  { src: balletCertificate, label: 'Beijing Dance Academy Ballet Graded Examination certificate' },
+]
 
 function DancePage() {
   return (
@@ -300,6 +352,10 @@ function DancePage() {
           <InterestVideo title="Get a Guitar — RIIZE" youtubeId={youtubeIds.guitar} poster={getAGuitarPoster} />
           <InterestVideo title="Get a Guitar — Solo" youtubeId={youtubeIds.guitarSolo} poster={getAGuitarSoloPoster} portrait />
         </div>
+      </section>
+      <section className="interests-section">
+        <div className="interests-section-heading"><h2>Ballet</h2></div>
+        <InterestPhotoGallery items={balletPhotos} label="Enlarged ballet image" />
       </section>
     </article>
   )
@@ -375,11 +431,22 @@ function MusicPage() {
         <div className="interests-music-list">
           <div className="interests-music-item">
             <div><h3>Piano Performance</h3><p>Polonaise – Piano</p></div>
-            <InterestVideo title="Polonaise – Piano" youtubeId={youtubeIds.piano} poster={polonaisePoster} showCaption={false} />
+            <div className="interests-music-media">
+              <InterestVideo title="Polonaise – Piano" youtubeId={youtubeIds.piano} poster={polonaisePoster} showCaption={false} />
+              <figure className="interests-certificate">
+                <button type="button" onClick={() => document.getElementById('piano-certificate-dialog').showModal()} aria-label="Enlarge piano certificate">
+                  <img src={pianoCertificate} alt="Shanghai Conservatory of Music Piano Grade 10 certificate" loading="lazy" />
+                </button>
+              </figure>
+              <dialog className="spatial-dialog" id="piano-certificate-dialog" aria-label="Enlarged piano certificate">
+                <form method="dialog"><button>Close ×</button></form>
+                <figure><img src={pianoCertificate} alt="Shanghai Conservatory of Music Piano Grade 10 certificate" /></figure>
+              </dialog>
+            </div>
           </div>
           <div className="interests-music-item">
             <div><h3>Rap</h3><p>SFLS’s Top 10 Singers — Third Place · Woke Up</p></div>
-            <InterestVideo title="Woke Up — Cover Clip" youtubeId={youtubeIds.rap} poster={wokeUpPoster} portrait showCaption={false} />
+            <InterestVideo title="Woke Up — Cover Clip" vimeoId={vimeoIds.rap} poster={wokeUpPoster} portrait showCaption={false} />
           </div>
         </div>
       </section>
@@ -392,12 +459,12 @@ function TongliResearch() {
   const dialog = useRef(null)
   const studies = [
     {
-      number: '01', title: 'GIS mapped distribution of conflicts', note: 'Mapping where pedestrian and e-bike conflicts occur across the historic town.',
+      number: '01', title: 'GIS Mapping of Conflict Hotspots', note: 'Mapping where pedestrian and e-bike conflicts occur across the historic town.',
       layout: 'wide',
       images: [{ src: tongliGis, label: 'GIS mapped distribution of conflicts in Tongli Ancient Town' }],
     },
     {
-      number: '02', title: 'Street width measuring', note: 'On-site measurements documenting the limited width of shared streets.',
+      number: '02', title: 'Street Width Measuring', note: 'On-site measurements documenting the limited width of shared streets.',
       layout: 'pair',
       images: [
         { src: tongliWidth1, label: 'Measuring the width of a shared street in Tongli Ancient Town' },
@@ -405,17 +472,17 @@ function TongliResearch() {
       ],
     },
     {
-      number: '03', title: 'iPad-drawn map of main areas', note: 'A spatial overview of key streets, activity nodes and research areas.',
+      number: '03', title: 'iPad-drawn Map of Key Research Areas', note: 'A spatial overview of key streets, activity nodes and research areas.',
       layout: 'portrait',
       images: [{ src: tongliIpadMap, label: 'iPad-drawn map of main areas in Tongli Ancient Town' }],
     },
     {
-      number: '04', title: 'Activity record', note: 'Observations of how different groups use the streets throughout the day.',
+      number: '04', title: 'Street Activity and Movement Patterns', note: 'Observations of how different groups use the streets throughout the day.',
       layout: 'portrait',
       images: [{ src: tongliActivity, label: 'Activity record: pedestrian dwell time, rest areas and delivery rider routes' }],
     },
     {
-      number: '05', title: 'Survey results (N=320)', note: 'Questionnaire findings on street use, perceived conflicts and user needs.',
+      number: '05', title: 'Survey Results (N=320)', note: 'Questionnaire findings on street use, perceived conflicts and user needs.',
       layout: 'charts',
       images: [
         { src: tongliSurveyRelationship, label: 'Relationship to Tongli Ancient Town — survey results (N=320)' },
@@ -434,8 +501,7 @@ function TongliResearch() {
     <article className="tongli-article">
       <header className="tongli-hero">
         <p className="tongli-kicker">RESEARCH / URBAN STUDIES</p>
-        <h1>Tongli Research</h1>
-        <p className="tongli-subtitle">Pedestrian–e-bike conflicts</p>
+        <h1>Tongli Research: Pedestrian-e-bike conflicts</h1>
         <p className="tongli-intro">
           Who gets to use a street when everyone has a legitimate reason to be there? In my hometown, <strong>Tongli Ancient Town</strong>, tourists, residents, shop owners, and e-bike riders share narrow historic streets, often with competing needs. Through this <strong>4-month research</strong>, I discovered that these conflicts result not simply from traffic congestion, but from competing demands for limited public space. In response, I proposed time-based traffic management and spatial separation, and designed <a href="#05-urban-balance">Urban Balance</a>.
         </p>
@@ -463,7 +529,7 @@ function TongliResearch() {
       <footer className="tongli-outcome">
         <span>RESEARCH OUTCOME</span>
         <h2>From understanding street conflicts to proposing spatial intervention.</h2>
-        <p>The findings informed the development of Urban Balance, a foldable modular street installation designed to support safer and more flexible use of shared streets.</p>
+        <p>My findings suggested that street conflicts varied by location and time of day. Rather than proposing a complete ban on e-bikes, I explored time-based traffic management and spatial separation to accommodate the needs of residents, visitors, shop owners, and delivery riders. This exploration led to the development of Urban Balance, a foldable modular street installation designed to support safer and more flexible use of shared streets.</p>
         <a href="#05-urban-balance">Explore Urban Balance ↗</a>
       </footer>
       <dialog className="spatial-dialog" ref={dialog} aria-label="Enlarged Tongli Research image" onClose={() => setZoomed(null)}>
@@ -504,7 +570,8 @@ function UrbanBalance() {
         </p>
         <div className="urban-balance-addendum">
           <p>When closed, the installation takes the form of a single vertical panel. When unfolded, it provides either parking space for e-bikes or seating for pedestrians, effectively separating the two groups on opposite sides of the structure.</p>
-          <p>The project is titled Urban Balance, reflecting not only its form but also the equal rights of pedestrians and vehicles to street space.</p>
+          <p>The name Urban Balance reflects both its adaptable form and my attempt to balance the competing needs of pedestrians and e-bike riders in shared street space.</p>
+          <p className="urban-balance-status">1:1 installation in progress</p>
         </div>
       </header>
 
@@ -539,12 +606,55 @@ function UrbanBalance() {
         </div>
       </section>
 
-      <section className="urban-balance-media-section urban-balance-model-section" aria-label="Model space reserved">
-        <p className="urban-balance-slime-intro">
-          While observing food delivery riders, I noticed how their routes spread across the city, resembling the branching networks of slime mold. Inspired by this similarity, I used slime mold to simulate their delivery routes through urban streets.
-        </p>
-        {/* Reserved slot for the unfinished physical model — add its images here when ready */}
-        <div className="urban-balance-model-slot" />
+      <section className="urban-balance-media-section urban-balance-slime-section" aria-label="Slime Mold Riders">
+        <div className="urban-balance-media-heading">
+          <span className="urban-balance-index">02</span>
+          <div>
+            <h2>Slime Mold Riders</h2>
+            <p>Adaptive network simulation and physical model</p>
+          </div>
+        </div>
+        <div className="slime-mold-copy">
+          <p>As I traced delivery riders’ routes across the city, their branching patterns reminded me of slime mold. The resemblance felt particularly fitting given their shared connection to food. Using an algorithm that mimics how slime mold forms adaptive networks in search of food, I digitally simulated the dispersal of delivery riders across the urban landscape and translated the resulting patterns into a physical model.</p>
+        </div>
+        <div className="slime-mold-gallery slime-mold-gallery--grasshopper">
+          <figure className="tongli-figure">
+            <button type="button" onClick={() => enlarge({ src: slimeImage('grasshopper'), label: 'Grasshopper slime mold algorithm definition' })} aria-label="Enlarge Grasshopper definition">
+              <img src={slimeImage('grasshopper')} alt="Grasshopper slime mold algorithm definition" loading="lazy" />
+            </button>
+          </figure>
+        </div>
+        <div className="slime-mold-gallery slime-mold-gallery--analysis">
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => {
+            const item = { src: slimeImage('analysis-' + n), label: 'Slime mold analysis process · step ' + n }
+            return (
+              <figure className="tongli-figure" key={item.src}>
+                <button type="button" onClick={() => enlarge(item)} aria-label={'Enlarge ' + item.label}>
+                  <img src={item.src} alt={item.label} loading="lazy" />
+                </button>
+              </figure>
+            )
+          })}
+        </div>
+        <div className="slime-mold-gallery slime-mold-gallery--model">
+          {[
+            'Wireframe construction',
+            'Slime mold network simulation',
+            'Network growth study',
+            'Final simulated network',
+            'Unfolded physical model',
+            'Closed physical model',
+          ].map((label, index) => {
+            const item = { src: slimeImage('model-' + (index + 1)), label }
+            return (
+              <figure className="tongli-figure" key={item.src}>
+                <button type="button" onClick={() => enlarge(item)} aria-label={'Enlarge ' + label}>
+                  <img src={item.src} alt={label} loading="lazy" />
+                </button>
+              </figure>
+            )
+          })}
+        </div>
       </section>
 
       <section className="urban-balance-media-section">
