@@ -355,7 +355,7 @@ function DancePage() {
       </section>
       <section className="interests-section">
         <div className="interests-section-heading"><h2>Ballet</h2></div>
-        <InterestPhotoGallery items={balletPhotos} label="Enlarged ballet image" />
+        <InterestPhotoGallery items={balletPhotos} className="interests-gallery interests-gallery--ballet" label="Enlarged ballet image" />
       </section>
     </article>
   )

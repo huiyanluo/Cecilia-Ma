@@ -1175,3 +1175,22 @@
   .slime-mold-gallery--analysis,
   .slime-mold-gallery--model { grid-template-columns: 1fr; }
 }
+
+/* Ballet — two portraits side by side, certificate centered below */
+.interests-gallery--ballet {
+  max-width: 56rem;
+}
+.interests-gallery--ballet > .interests-figure:first-child {
+  grid-column: auto;
+}
+.interests-gallery--ballet > .interests-figure:last-child {
+  grid-column: 1 / -1;
+  width: min(100%, 30rem);
+  justify-self: center;
+}
+@media (max-width: 700px) {
+  .interests-gallery--ballet > .interests-figure:last-child {
+    grid-column: auto;
+    width: 100%;
+  }
+}
