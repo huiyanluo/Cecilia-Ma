@@ -787,3 +787,27 @@
 }
 
 
+
+/* From Bark to Space — bark imprint in upper horizontal frame, three studies aligned below */
+#from-bark-to-space > .spatial-group--bark-process > .spatial-grid {
+  grid-template-columns: 0.58fr 1fr;
+  align-items: start;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+#from-bark-to-space > .spatial-group--bark-process .spatial-image button:not(.spatial-crop) img {
+  max-height: min(50svh, 26rem);
+}
+#from-bark-to-space > .spatial-group--study {
+  width: min(100%, 27rem);
+  max-width: none;
+  margin-inline: clamp(2rem, 5.7vw, 5.5rem) auto;
+}
+#from-bark-to-space > .spatial-group--study > .spatial-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.4rem, 1vw, 0.75rem);
+}
+#from-bark-to-space > .spatial-group--study .spatial-image button:not(.spatial-crop) img {
+  width: 100%;
+  height: auto;
+  max-height: 11rem;
+}
