@@ -101,7 +101,7 @@
   grid-template-columns: minmax(0, 1.15fr) minmax(10rem, 14rem);
   align-items: start;
   gap: 1.5rem clamp(1.5rem, 4vw, 4rem);
-  margin-top: 0 !important;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem) !important;
   padding: clamp(1.5rem, 3vw, 2.25rem);
   background: #f2efe8;
   border: 1px solid #d9d6cd;
