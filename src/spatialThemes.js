@@ -106,6 +106,9 @@ export const spatialThemes = [
             views: [
               view('Final Model', '项目一封面图（已p）'),
               view('Top View', '俯视图已p'),
+              view('Model Detail I', 'woven-view-1'),
+              view('Model Detail II', 'woven-view-2'),
+              view('Overall Model', 'woven-view-3'),
             ],
           },
         ],

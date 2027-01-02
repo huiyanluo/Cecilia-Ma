@@ -41,8 +41,6 @@ import fieldTripWuhanMinerals from '../assets/other-interests/geographical-explo
 import fieldTripWuhanGroup from '../assets/other-interests/geographical-explorations/images/field-trip-wuhan-group.jpg'
 import drawing1 from '../assets/other-interests/geographical-explorations/images/observation-drawing-1.jpg'
 import drawing2 from '../assets/other-interests/geographical-explorations/images/observation-drawing-2.jpg'
-import drawing3 from '../assets/other-interests/geographical-explorations/images/observation-drawing-3.jpg'
-import drawing4 from '../assets/other-interests/geographical-explorations/images/observation-drawing-4.jpg'
 import drawing5 from '../assets/other-interests/geographical-explorations/images/observation-drawing-5.jpg'
 import SpatialDesign from './SpatialDesign'
 import ScentWalk from './ScentWalk'
@@ -370,8 +368,6 @@ const fieldTripPhotos = [
 const observationDrawings = [
   { src: drawing1, label: 'Street perspective study' },
   { src: drawing2, label: 'Canal town watercolor study' },
-  { src: drawing3, label: 'Street observation — overhead view' },
-  { src: drawing4, label: 'Architectural detail — pencil study' },
   { src: drawing5, label: 'E-bikes in a narrow lane' },
 ]
 
@@ -425,7 +421,6 @@ function MusicPage() {
       <header className="interests-hero interests-hero--music">
         <p className="interests-kicker">PERSONAL ARCHIVE / OTHER INTERESTS</p>
         <h1>Music</h1>
-        <p className="interests-lead">13 years of Piano</p>
       </header>
       <section className="interests-section interests-section--music">
         <div className="interests-music-list">
