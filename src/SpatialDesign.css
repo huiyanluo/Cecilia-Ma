@@ -548,8 +548,8 @@
   margin-inline: auto;
 }
 
-.spatial-group--river-flat .spatial-grid {
-  gap: clamp(1rem, 2.5vw, 1.75rem);
+.spatial-group--river-flat > .spatial-grid {
+  gap: clamp(1.5rem, 3.75vw, 3.375rem);
 }
 
 .spatial-group--river-flat .spatial-grid .spatial-group .spatial-grid {
@@ -726,16 +726,41 @@
   order: 2;
   margin: 0.25rem 0 0;
 }
-.spatial-group--spread-analysis > .spatial-grid > .spatial-figure:last-child {
-  justify-self: end;
+/* River sections & Reflection Analysis Drawing: shared top and bottom edges */
+#divergence-dispersal > .spatial-group--spread-analysis > .spatial-grid {
+  align-items: stretch;
 }
-.spatial-group--spread-analysis > .spatial-grid > .spatial-figure:last-child .spatial-image button:not(.spatial-crop) {
-  width: auto;
+#divergence-dispersal > .spatial-group--spread-analysis > .spatial-grid > .spatial-figure:last-child {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  container-type: size;
 }
-.spatial-group--spread-analysis > .spatial-grid > .spatial-figure:last-child .spatial-image button:not(.spatial-crop) img {
+#divergence-dispersal > .spatial-group--spread-analysis > .spatial-grid > .spatial-figure:last-child .spatial-image {
+  flex: 1;
+  min-height: 0;
+  contain: size;
+  display: flex;
+  justify-content: flex-end;
+}
+#divergence-dispersal > .spatial-group--spread-analysis > .spatial-grid > .spatial-figure:last-child .spatial-image button:not(.spatial-crop) {
   width: auto;
+  height: 100%;
+}
+#divergence-dispersal > .spatial-group--spread-analysis > .spatial-grid > .spatial-figure:last-child .spatial-image button:not(.spatial-crop) img {
+  width: auto;
+  height: 100%;
   max-width: 100%;
-  max-height: min(66svh, 36rem);
+  max-height: none;
+  object-fit: contain;
+}
+#divergence-dispersal > .spatial-group--spread-analysis > .spatial-grid > .spatial-figure:last-child figcaption {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 75cqh;
 }
 
 /* Edge-to-edge alignment across stacked plates within each work */
