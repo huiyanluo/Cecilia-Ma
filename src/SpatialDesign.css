@@ -795,23 +795,23 @@
   align-items: stretch;
   gap: clamp(0.5rem, 1vw, 0.85rem) clamp(0.4rem, 1vw, 0.9rem);
 }
-/* Ink Rubbing & 2D Transformation: upper-left pair */
+/* Two tree-bark photos: upper-left pair, equal size */
 #from-bark-to-space > .spatial-group--bark-process > .spatial-grid > .spatial-figure:nth-child(1) .spatial-image button img,
 #from-bark-to-space > .spatial-group--bark-process > .spatial-grid > .spatial-figure:nth-child(2) .spatial-image button img {
-  width: auto;
-  height: 13rem;
-  max-width: 100%;
-  max-height: none;
-  margin-inline: auto;
-}
-/* Two tree-bark photos: lower-left pair, equal size */
-#from-bark-to-space > .spatial-group--bark-process > .spatial-grid > .spatial-figure:nth-child(4) .spatial-image button img,
-#from-bark-to-space > .spatial-group--bark-process > .spatial-grid > .spatial-figure:nth-child(5) .spatial-image button img {
   width: 100%;
   height: auto;
   max-height: none;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+/* Ink Rubbing & 2D Transformation: lower-left pair */
+#from-bark-to-space > .spatial-group--bark-process > .spatial-grid > .spatial-figure:nth-child(4) .spatial-image button img,
+#from-bark-to-space > .spatial-group--bark-process > .spatial-grid > .spatial-figure:nth-child(5) .spatial-image button img {
+  width: auto;
+  height: 13rem;
+  max-width: 100%;
+  max-height: none;
+  margin-inline: auto;
 }
 /* Process Model spans both left rows, matching their combined top and bottom */
 #from-bark-to-space > .spatial-group--bark-process > .spatial-grid > .spatial-figure:nth-child(3) {
